@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/otel-genai-semconv-vertexai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vertex AI SDK instrumentation with OTel GenAI semantic conventions",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

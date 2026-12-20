@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/otel-genai-semconv-exporters",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dashboard exporters for Phoenix, Langfuse, and Cloud Trace",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

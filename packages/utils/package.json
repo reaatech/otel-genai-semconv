@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/otel-genai-semconv-utils",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Token counting, cost calculation, and PII redaction utilities for OTel GenAI",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
