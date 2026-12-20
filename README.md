@@ -83,26 +83,26 @@ pnpm typecheck
 Instrument an OpenAI client in 3 lines:
 
 ```typescript
-import { OpenAIInstrumentation } from "@reaatech/otel-genai-semconv-openai";
-import OpenAI from "openai";
+import { OpenAIInstrumentation } from '@reaatech/otel-genai-semconv-openai';
+import OpenAI from 'openai';
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 new OpenAIInstrumentation({ trackCosts: true }).instrument(client);
 
 // Every chat.completions.create() call now emits OTel spans
 const response = await client.chat.completions.create({
-  model: "gpt-4",
-  messages: [{ role: "user", content: "What is OpenTelemetry?" }],
+  model: 'gpt-4',
+  messages: [{ role: 'user', content: 'What is OpenTelemetry?' }],
 });
 ```
 
 Multi-provider with streaming:
 
 ```typescript
-import { OpenAIInstrumentation } from "@reaatech/otel-genai-semconv-openai";
-import { AnthropicInstrumentation } from "@reaatech/otel-genai-semconv-anthropic";
-import OpenAI from "openai";
-import Anthropic from "@anthropic-ai/sdk";
+import { OpenAIInstrumentation } from '@reaatech/otel-genai-semconv-openai';
+import { AnthropicInstrumentation } from '@reaatech/otel-genai-semconv-anthropic';
+import OpenAI from 'openai';
+import Anthropic from '@anthropic-ai/sdk';
 
 const openai = new OpenAI();
 const anthropic = new Anthropic();
@@ -112,13 +112,13 @@ new AnthropicInstrumentation({ trackCosts: true }).instrument(anthropic);
 
 // Streaming is automatically instrumented with TTFT and chunk count
 const stream = await openai.chat.completions.create({
-  model: "gpt-4",
-  messages: [{ role: "user", content: "Tell me a story" }],
+  model: 'gpt-4',
+  messages: [{ role: 'user', content: 'Tell me a story' }],
   stream: true,
 });
 
 for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content || "");
+  process.stdout.write(chunk.choices[0]?.delta?.content || '');
 }
 ```
 
@@ -126,17 +126,17 @@ See the [`examples/`](./examples/) directory for complete working samples, inclu
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/otel-genai-semconv-core`](./packages/core) | Canonical types, constants, schemas, and span builder |
+| Package                                                                      | Description                                                                       |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`@reaatech/otel-genai-semconv-core`](./packages/core)                       | Canonical types, constants, schemas, and span builder                             |
 | [`@reaatech/otel-genai-semconv-instrumentation`](./packages/instrumentation) | Core instrumentation framework (tracer, hooks, streaming, retry, circuit breaker) |
-| [`@reaatech/otel-genai-semconv-openai`](./packages/openai) | OpenAI SDK instrumentation |
-| [`@reaatech/otel-genai-semconv-anthropic`](./packages/anthropic) | Anthropic SDK instrumentation |
-| [`@reaatech/otel-genai-semconv-vertexai`](./packages/vertexai) | Vertex AI SDK instrumentation |
-| [`@reaatech/otel-genai-semconv-bedrock`](./packages/bedrock) | AWS Bedrock SDK instrumentation |
-| [`@reaatech/otel-genai-semconv-utils`](./packages/utils) | Token counting, cost calculation, and PII redaction |
-| [`@reaatech/otel-genai-semconv-observability`](./packages/observability) | Logging, OTel SDK setup, metrics, and health checks |
-| [`@reaatech/otel-genai-semconv-exporters`](./packages/exporters) | Dashboard exporters for Phoenix, Langfuse, and Cloud Trace |
+| [`@reaatech/otel-genai-semconv-openai`](./packages/openai)                   | OpenAI SDK instrumentation                                                        |
+| [`@reaatech/otel-genai-semconv-anthropic`](./packages/anthropic)             | Anthropic SDK instrumentation                                                     |
+| [`@reaatech/otel-genai-semconv-vertexai`](./packages/vertexai)               | Vertex AI SDK instrumentation                                                     |
+| [`@reaatech/otel-genai-semconv-bedrock`](./packages/bedrock)                 | AWS Bedrock SDK instrumentation                                                   |
+| [`@reaatech/otel-genai-semconv-utils`](./packages/utils)                     | Token counting, cost calculation, and PII redaction                               |
+| [`@reaatech/otel-genai-semconv-observability`](./packages/observability)     | Logging, OTel SDK setup, metrics, and health checks                               |
+| [`@reaatech/otel-genai-semconv-exporters`](./packages/exporters)             | Dashboard exporters for Phoenix, Langfuse, and Cloud Trace                        |
 
 ## Documentation
 

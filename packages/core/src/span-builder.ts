@@ -1,5 +1,5 @@
-import { type Span, SpanKind, SpanStatusCode, trace } from '@opentelemetry/api';
 import type { Attributes, TimeInput } from '@opentelemetry/api';
+import { type Span, SpanKind, SpanStatusCode, trace } from '@opentelemetry/api';
 import { AttributeMapper } from './attribute-mapper.js';
 import {
   ERROR_TYPES,
@@ -8,8 +8,7 @@ import {
   OPERATIONS,
   SPAN_NAMES,
 } from './constants.js';
-import type { CostData, LLMRequest, LLMResponse, TokenUsage } from './domain.js';
-import type { ProviderType } from './domain.js';
+import type { CostData, LLMRequest, LLMResponse, ProviderType, TokenUsage } from './domain.js';
 
 export interface SpanBuilderOptions {
   provider: ProviderType;

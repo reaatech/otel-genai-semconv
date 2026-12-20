@@ -1,8 +1,8 @@
 import { TextDecoder } from 'node:util';
 import type { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
 import { type AttributeValue, type Span, SpanStatusCode, trace } from '@opentelemetry/api';
-import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import type { PricingInfo } from '@reaatech/otel-genai-semconv-core';
+import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import { CostCalculator } from '@reaatech/otel-genai-semconv-utils';
 import { mapBedrockRequest, mapBedrockResponse } from './attribute-mapper.js';
 

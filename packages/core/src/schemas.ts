@@ -60,7 +60,7 @@ export const ToolSchema = z.object({
   function: z.object({
     name: z.string(),
     description: z.string().optional(),
-    parameters: z.record(z.unknown()),
+    parameters: z.record(z.string(), z.unknown()),
   }),
 });
 
@@ -71,7 +71,7 @@ export const ToolChoiceSchema = z.object({
 
 export const ResponseFormatSchema = z.object({
   type: z.enum(['text', 'json_object', 'json_schema']),
-  jsonSchema: z.record(z.unknown()).optional(),
+  jsonSchema: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const LLMRequestSchema = z.object({
@@ -90,7 +90,7 @@ export const LLMRequestSchema = z.object({
   responseFormat: ResponseFormatSchema.optional(),
   seed: z.number().int().optional(),
   user: z.string().min(1).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const ChoiceSchema = z.object({
@@ -107,7 +107,7 @@ export const LLMResponseSchema = z.object({
   usage: TokenUsageSchema,
   finishReasons: z.array(z.string()),
   createdAt: z.number().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const SpanContextSchema = z.object({
@@ -122,10 +122,10 @@ export const InstrumentationConfigSchema = z.object({
   captureRequestHeaders: z.boolean().optional(),
   captureResponseHeaders: z.boolean().optional(),
   trackCosts: z.boolean().optional(),
-  pricing: z.record(PricingInfoSchema).optional(),
+  pricing: z.record(z.string(), PricingInfoSchema).optional(),
   piiRedactionEnabled: z.boolean().optional(),
   redactMessageContent: z.boolean().optional(),
-  customAttributes: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
+  customAttributes: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
   onStart: z.function().optional(),
   onEnd: z.function().optional(),
   onError: z.function().optional(),

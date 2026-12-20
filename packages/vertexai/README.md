@@ -31,18 +31,18 @@ pnpm add @reaatech/otel-genai-semconv-vertexai
 ## Quick Start
 
 ```typescript
-import { VertexAIInstrumentation } from "@reaatech/otel-genai-semconv-vertexai";
+import { VertexAIInstrumentation } from '@reaatech/otel-genai-semconv-vertexai';
 
 const instrumentation = new VertexAIInstrumentation({
   trackCosts: true,
-  projectId: "my-gcp-project",
-  location: "us-central1",
+  projectId: 'my-gcp-project',
+  location: 'us-central1',
 });
 
 instrumentation.instrument(model);
 
 const response = await model.generateContent({
-  contents: [{ role: "user", parts: [{ text: "What is OpenTelemetry?" }] }],
+  contents: [{ role: 'user', parts: [{ text: 'What is OpenTelemetry?' }] }],
 });
 // Each call now emits OTel spans with gen_ai.* attributes
 ```
@@ -51,65 +51,65 @@ const response = await model.generateContent({
 
 ### Request Attributes
 
-| Attribute | Source | Description |
-|-----------|--------|-------------|
-| `gen_ai.request.model` | Model name | Model identifier |
-| `gen_ai.request.temperature` | `generationConfig.temperature` | Sampling temperature |
-| `gen_ai.request.top_p` | `generationConfig.topP` | Top-p sampling |
-| `gen_ai.request.top_k` | `generationConfig.topK` | Top-k sampling |
-| `gen_ai.request.max_tokens` | `generationConfig.maxOutputTokens` | Max output tokens |
-| `gen_ai.request.stop_sequences` | `generationConfig.stopSequences` | Stop sequences |
-| `gen_ai.request.candidates_per_prompt` | `generationConfig.candidateCount` | Number of candidates |
-| `gen_ai.request.presence_penalty` | `generationConfig.presencePenalty` | Presence penalty |
-| `gen_ai.request.frequency_penalty` | `generationConfig.frequencyPenalty` | Frequency penalty |
-| `gen_ai.request.tool_names` | `request.tools[].functionDeclarations[].name` | Tool names |
-| `gen_ai.provider.name` | hardcoded | `"gcp.vertex_ai"` |
+| Attribute                              | Source                                        | Description          |
+| -------------------------------------- | --------------------------------------------- | -------------------- |
+| `gen_ai.request.model`                 | Model name                                    | Model identifier     |
+| `gen_ai.request.temperature`           | `generationConfig.temperature`                | Sampling temperature |
+| `gen_ai.request.top_p`                 | `generationConfig.topP`                       | Top-p sampling       |
+| `gen_ai.request.top_k`                 | `generationConfig.topK`                       | Top-k sampling       |
+| `gen_ai.request.max_tokens`            | `generationConfig.maxOutputTokens`            | Max output tokens    |
+| `gen_ai.request.stop_sequences`        | `generationConfig.stopSequences`              | Stop sequences       |
+| `gen_ai.request.candidates_per_prompt` | `generationConfig.candidateCount`             | Number of candidates |
+| `gen_ai.request.presence_penalty`      | `generationConfig.presencePenalty`            | Presence penalty     |
+| `gen_ai.request.frequency_penalty`     | `generationConfig.frequencyPenalty`           | Frequency penalty    |
+| `gen_ai.request.tool_names`            | `request.tools[].functionDeclarations[].name` | Tool names           |
+| `gen_ai.provider.name`                 | hardcoded                                     | `"gcp.vertex_ai"`    |
 
 ### GCP Metadata (when configured)
 
-| Attribute | Source | Description |
-|-----------|--------|-------------|
+| Attribute        | Source             | Description            |
+| ---------------- | ------------------ | ---------------------- |
 | `gcp.project_id` | `config.projectId` | GCP project identifier |
-| `gcp.location` | `config.location` | GCP region |
+| `gcp.location`   | `config.location`  | GCP region             |
 
 ### Response Attributes
 
-| Attribute | Source | Description |
-|-----------|--------|-------------|
-| `gen_ai.response.model` | `response.modelVersion` | Model version used |
+| Attribute                        | Source                               | Description                   |
+| -------------------------------- | ------------------------------------ | ----------------------------- |
+| `gen_ai.response.model`          | `response.modelVersion`              | Model version used            |
 | `gen_ai.response.finish_reasons` | `candidates[].finishReason` (mapped) | Mapped to OTel finish reasons |
-| `gen_ai.usage.input_tokens` | `usageMetadata.promptTokenCount` | Input token count |
-| `gen_ai.usage.output_tokens` | `usageMetadata.candidatesTokenCount` | Output token count |
+| `gen_ai.usage.input_tokens`      | `usageMetadata.promptTokenCount`     | Input token count             |
+| `gen_ai.usage.output_tokens`     | `usageMetadata.candidatesTokenCount` | Output token count            |
 
 ### Finish Reason Mapping
 
 Vertex AI's `finishReason` values are mapped to OTel:
 
-| Vertex AI | OTel |
-|-----------|------|
-| `STOP` | `stop` |
-| `MAX_TOKENS` | `length` |
-| `SAFETY` | `content_filter` |
+| Vertex AI    | OTel             |
+| ------------ | ---------------- |
+| `STOP`       | `stop`           |
+| `MAX_TOKENS` | `length`         |
+| `SAFETY`     | `content_filter` |
 | `RECITATION` | `content_filter` |
-| `OTHER` | `unknown` |
+| `OTHER`      | `unknown`        |
 
 ### Cost Attributes (when `trackCosts: true`)
 
-| Attribute | Description |
-|-----------|-------------|
-| `llm.cost.total` | Total cost in USD |
-| `llm.cost.input` | Input token cost |
-| `llm.cost.output` | Output token cost |
+| Attribute           | Description                    |
+| ------------------- | ------------------------------ |
+| `llm.cost.total`    | Total cost in USD              |
+| `llm.cost.input`    | Input token cost               |
+| `llm.cost.output`   | Output token cost              |
 | `llm.cost.currency` | Currency code (always `"USD"`) |
 
 ### Span Events
 
-| Event | When |
-|-------|------|
-| `gen_ai.system.message` | System instruction in the request |
-| `gen_ai.user.message` | User content parts in the request |
-| `gen_ai.assistant.message` | Assistant content parts |
-| `gen_ai.choice` | Each candidate (with index, finish_reason, text content) |
+| Event                      | When                                                     |
+| -------------------------- | -------------------------------------------------------- |
+| `gen_ai.system.message`    | System instruction in the request                        |
+| `gen_ai.user.message`      | User content parts in the request                        |
+| `gen_ai.assistant.message` | Assistant content parts                                  |
+| `gen_ai.choice`            | Each candidate (with index, finish_reason, text content) |
 
 ## API Reference
 
@@ -132,10 +132,10 @@ new VertexAIInstrumentation({
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `instrument(model)` | Wrap `model.generateContent()` with instrumentation |
-| `uninstrument(model)` | Restore the original `generateContent()` method |
+| Method                | Description                                         |
+| --------------------- | --------------------------------------------------- |
+| `instrument(model)`   | Wrap `model.generateContent()` with instrumentation |
+| `uninstrument(model)` | Restore the original `generateContent()` method     |
 
 ### `VertexAITokenCounter` (class)
 
@@ -143,17 +143,21 @@ Character-based token estimation for Vertex AI models:
 
 ```typescript
 const counter = new VertexAITokenCounter();
-counter.countTokens("Hello, world!", "gemini-pro");
-counter.countContentsTokens(contents, "gemini-pro");
+counter.countTokens('Hello, world!', 'gemini-pro');
+counter.countContentsTokens(contents, 'gemini-pro');
 counter.clearCache();
 ```
 
 ### Attribute Mappers
 
 ```typescript
-import { mapVertexAIRequest, mapVertexAIResponse, mapVertexAIError } from "@reaatech/otel-genai-semconv-vertexai";
+import {
+  mapVertexAIRequest,
+  mapVertexAIResponse,
+  mapVertexAIError,
+} from '@reaatech/otel-genai-semconv-vertexai';
 
-const requestAttrs = mapVertexAIRequest(request, "gemini-pro");
+const requestAttrs = mapVertexAIRequest(request, 'gemini-pro');
 const responseAttrs = mapVertexAIResponse(response);
 const errorAttrs = mapVertexAIError(apiError);
 ```
@@ -164,8 +168,8 @@ const errorAttrs = mapVertexAIError(apiError);
 
 ```typescript
 new VertexAIInstrumentation({
-  projectId: "my-gcp-project",
-  location: "us-central1",
+  projectId: 'my-gcp-project',
+  location: 'us-central1',
 }).instrument(model);
 ```
 
@@ -174,10 +178,10 @@ new VertexAIInstrumentation({
 ```typescript
 new VertexAIInstrumentation({
   onStart: (span, request) => {
-    span.setAttribute("vertexai.candidate_count", request.generationConfig?.candidateCount ?? 1);
+    span.setAttribute('vertexai.candidate_count', request.generationConfig?.candidateCount ?? 1);
   },
   onEnd: (span, response) => {
-    span.setAttribute("vertexai.model_version", response.modelVersion);
+    span.setAttribute('vertexai.model_version', response.modelVersion);
   },
 }).instrument(model);
 ```
@@ -188,7 +192,7 @@ new VertexAIInstrumentation({
 
 ```typescript
 // The instrumentation automatically normalizes string input:
-const response = await model.generateContent("What is OpenTelemetry?");
+const response = await model.generateContent('What is OpenTelemetry?');
 // Internally converted to { contents: [{ role: "user", parts: [{ text: "..." }] }] }
 ```
 
@@ -197,9 +201,9 @@ const response = await model.generateContent("What is OpenTelemetry?");
 ```typescript
 const response = await model.generateContent({
   contents: [
-    { role: "user", parts: [{ text: "What is OpenTelemetry?" }] },
-    { role: "assistant", parts: [{ text: "OpenTelemetry is..." }] },
-    { role: "user", parts: [{ text: "Tell me more about tracing." }] },
+    { role: 'user', parts: [{ text: 'What is OpenTelemetry?' }] },
+    { role: 'assistant', parts: [{ text: 'OpenTelemetry is...' }] },
+    { role: 'user', parts: [{ text: 'Tell me more about tracing.' }] },
   ],
 });
 // Each message emits the appropriate gen_ai.*.message event

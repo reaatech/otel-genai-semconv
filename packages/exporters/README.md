@@ -32,10 +32,10 @@ import {
   PhoenixExporter,
   LangfuseExporter,
   CloudTraceExporter,
-} from "@reaatech/otel-genai-semconv-exporters";
+} from '@reaatech/otel-genai-semconv-exporters';
 
 const phoenix = new PhoenixExporter({
-  datasetName: "llm-traces",
+  datasetName: 'llm-traces',
   maxSpans: 1000,
 });
 
@@ -45,8 +45,8 @@ const langfuse = new LangfuseExporter({
 });
 
 const cloudTrace = new CloudTraceExporter({
-  projectId: "my-gcp-project",
-  serviceName: "llm-gateway",
+  projectId: 'my-gcp-project',
+  serviceName: 'llm-gateway',
 });
 ```
 
@@ -64,21 +64,21 @@ new PhoenixExporter({ endpoint?, datasetName?, includeEmbeddings?, maxSpans? })
 
 #### `PhoenixExporterConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `endpoint` | `string` | — | Phoenix endpoint URL |
-| `datasetName` | `string` | — | Dataset name for traces |
-| `includeEmbeddings` | `boolean` | — | Include embedding data |
-| `maxSpans` | `number` | `1000` | Max spans to buffer before oldest eviction |
+| Property            | Type      | Default | Description                                |
+| ------------------- | --------- | ------- | ------------------------------------------ |
+| `endpoint`          | `string`  | —       | Phoenix endpoint URL                       |
+| `datasetName`       | `string`  | —       | Dataset name for traces                    |
+| `includeEmbeddings` | `boolean` | —       | Include embedding data                     |
+| `maxSpans`          | `number`  | `1000`  | Max spans to buffer before oldest eviction |
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
+| Method                          | Description                         |
+| ------------------------------- | ----------------------------------- |
 | `export(spans, resultCallback)` | Buffer GenAI spans, invoke callback |
-| `getPhoenixFormat()` | Returns spans in Phoenix format |
-| `forceFlush()` | No-op (spans are in-memory) |
-| `shutdown()` | Clear all buffered spans |
+| `getPhoenixFormat()`            | Returns spans in Phoenix format     |
+| `forceFlush()`                  | No-op (spans are in-memory)         |
+| `shutdown()`                    | Clear all buffered spans            |
 
 #### Phoenix Format
 
@@ -110,21 +110,21 @@ new LangfuseExporter({ publicKey?, secretKey?, baseUrl?, projectId? })
 
 #### `LangfuseExporterConfig`
 
-| Property | Type | Description |
-|----------|------|-------------|
+| Property    | Type     | Description         |
+| ----------- | -------- | ------------------- |
 | `publicKey` | `string` | Langfuse public key |
 | `secretKey` | `string` | Langfuse secret key |
-| `baseUrl` | `string` | Langfuse base URL |
-| `projectId` | `string` | Project identifier |
+| `baseUrl`   | `string` | Langfuse base URL   |
+| `projectId` | `string` | Project identifier  |
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
+| Method                          | Description                         |
+| ------------------------------- | ----------------------------------- |
 | `export(spans, resultCallback)` | Buffer GenAI spans, invoke callback |
-| `getLangfuseFormat()` | Returns spans in Langfuse format |
-| `forceFlush()` | No-op |
-| `shutdown()` | Clear all buffered spans |
+| `getLangfuseFormat()`           | Returns spans in Langfuse format    |
+| `forceFlush()`                  | No-op                               |
+| `shutdown()`                    | Clear all buffered spans            |
 
 #### Langfuse Format
 
@@ -157,21 +157,21 @@ new CloudTraceExporter({ projectId?, serviceName?, region?, maxSpans? })
 
 #### `CloudTraceExporterConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `projectId` | `string` | `""` | GCP project ID |
-| `serviceName` | `string` | `"otel-genai-semconv"` | Service name for attribution |
-| `region` | `string` | `"us-central1"` | GCP region |
-| `maxSpans` | `number` | `1000` | Max spans to buffer before oldest eviction |
+| Property      | Type     | Default                | Description                                |
+| ------------- | -------- | ---------------------- | ------------------------------------------ |
+| `projectId`   | `string` | `""`                   | GCP project ID                             |
+| `serviceName` | `string` | `"otel-genai-semconv"` | Service name for attribution               |
+| `region`      | `string` | `"us-central1"`        | GCP region                                 |
+| `maxSpans`    | `number` | `1000`                 | Max spans to buffer before oldest eviction |
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
+| Method                          | Description                         |
+| ------------------------------- | ----------------------------------- |
 | `export(spans, resultCallback)` | Buffer GenAI spans, invoke callback |
-| `getCloudTraceFormat()` | Returns spans in Cloud Trace format |
-| `forceFlush()` | No-op |
-| `shutdown()` | Clear all buffered spans |
+| `getCloudTraceFormat()`         | Returns spans in Cloud Trace format |
+| `forceFlush()`                  | No-op                               |
+| `shutdown()`                    | Clear all buffered spans            |
 
 #### Cloud Trace Format
 
@@ -182,11 +182,11 @@ Span attributes are validated (only `string | number | boolean` values). Three c
 ### Registration as OTel Span Processor
 
 ```typescript
-import { NodeSDK } from "@opentelemetry/sdk-node";
-import { PhoenixExporter } from "@reaatech/otel-genai-semconv-exporters";
+import { NodeSDK } from '@opentelemetry/sdk-node';
+import { PhoenixExporter } from '@reaatech/otel-genai-semconv-exporters';
 
 const sdk = new NodeSDK({
-  spanProcessors: [new PhoenixExporter({ datasetName: "llm-traces" })],
+  spanProcessors: [new PhoenixExporter({ datasetName: 'llm-traces' })],
 });
 ```
 
@@ -208,11 +208,11 @@ import {
   createPhoenixExporter,
   createLangfuseExporter,
   createCloudTraceExporter,
-} from "@reaatech/otel-genai-semconv-exporters";
+} from '@reaatech/otel-genai-semconv-exporters';
 
-const phoenix = createPhoenixExporter({ datasetName: "my-traces" });
-const langfuse = createLangfuseExporter({ publicKey: "pk_...", secretKey: "sk_..." });
-const cloudTrace = createCloudTraceExporter({ projectId: "my-project" });
+const phoenix = createPhoenixExporter({ datasetName: 'my-traces' });
+const langfuse = createLangfuseExporter({ publicKey: 'pk_...', secretKey: 'sk_...' });
+const cloudTrace = createCloudTraceExporter({ projectId: 'my-project' });
 ```
 
 ## Related Packages

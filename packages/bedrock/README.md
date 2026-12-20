@@ -31,80 +31,82 @@ pnpm add @reaatech/otel-genai-semconv-bedrock
 ## Quick Start
 
 ```typescript
-import { BedrockInstrumentation } from "@reaatech/otel-genai-semconv-bedrock";
-import { BedrockRuntimeClient, InvokeModelCommand } from "@aws-sdk/client-bedrock-runtime";
+import { BedrockInstrumentation } from '@reaatech/otel-genai-semconv-bedrock';
+import { BedrockRuntimeClient, InvokeModelCommand } from '@aws-sdk/client-bedrock-runtime';
 
-const client = new BedrockRuntimeClient({ region: "us-east-1" });
+const client = new BedrockRuntimeClient({ region: 'us-east-1' });
 
 new BedrockInstrumentation({
   trackCosts: true,
-  region: "us-east-1",
-  trackModelFamilies: ["anthropic", "amazon", "cohere", "ai21"],
+  region: 'us-east-1',
+  trackModelFamilies: ['anthropic', 'amazon', 'cohere', 'ai21'],
 }).instrument(client);
 
-const response = await client.send(new InvokeModelCommand({
-  modelId: "anthropic.claude-3-sonnet-20240229-v1:0",
-  body: JSON.stringify({
-    anthropic_version: "bedrock-2023-05-31",
-    max_tokens: 200,
-    messages: [{ role: "user", content: "What is OpenTelemetry?" }],
+const response = await client.send(
+  new InvokeModelCommand({
+    modelId: 'anthropic.claude-3-sonnet-20240229-v1:0',
+    body: JSON.stringify({
+      anthropic_version: 'bedrock-2023-05-31',
+      max_tokens: 200,
+      messages: [{ role: 'user', content: 'What is OpenTelemetry?' }],
+    }),
   }),
-}));
+);
 // Each InvokeModelCommand now emits OTel spans with gen_ai.* attributes
 ```
 
 ## Supported Model Families
 
-| Family | Models | Request Attributes | Response Attributes | Token Count |
-|--------|--------|-------------------|--------------------|-------------|
-| `anthropic` | Claude 3 Opus/Sonnet/Haiku | max_tokens, temperature, top_p, top_k, stop_sequences | model, stop_reason, input/output tokens | ✅ |
-| `amazon` | Titan Text | maxTokenCount, temperature, topP | inputTextTokenCount, completionReason | ✅ |
-| `cohere` | Command | max_tokens, temperature, p, stop_sequences | finish_reason | Partial |
-| `ai21` | Jurassic | maxTokens, temperature, topP | completions tokens, finishReason | ✅ |
+| Family      | Models                     | Request Attributes                                    | Response Attributes                     | Token Count |
+| ----------- | -------------------------- | ----------------------------------------------------- | --------------------------------------- | ----------- |
+| `anthropic` | Claude 3 Opus/Sonnet/Haiku | max_tokens, temperature, top_p, top_k, stop_sequences | model, stop_reason, input/output tokens | ✅          |
+| `amazon`    | Titan Text                 | maxTokenCount, temperature, topP                      | inputTextTokenCount, completionReason   | ✅          |
+| `cohere`    | Command                    | max_tokens, temperature, p, stop_sequences            | finish_reason                           | Partial     |
+| `ai21`      | Jurassic                   | maxTokens, temperature, topP                          | completions tokens, finishReason        | ✅          |
 
 ## Captured Attributes
 
 ### Request Attributes
 
-| Attribute | Anthropic | Amazon | Cohere | AI21 |
-|-----------|-----------|--------|--------|------|
-| `gen_ai.request.model` | ✅ | ✅ | ✅ | ✅ |
-| `gen_ai.request.temperature` | ✅ | ✅ | ✅ | ✅ |
-| `gen_ai.request.top_p` | ✅ | ✅ | ✅ (p) | ✅ |
-| `gen_ai.request.top_k` | ✅ | — | — | — |
-| `gen_ai.request.max_tokens` | ✅ | ✅ (maxTokenCount) | ✅ | ✅ |
-| `gen_ai.request.stop_sequences` | ✅ | — | ✅ | — |
-| `gen_ai.provider.name` | `"aws.bedrock"` | `"aws.bedrock"` | `"aws.bedrock"` | `"aws.bedrock"` |
+| Attribute                       | Anthropic       | Amazon             | Cohere          | AI21            |
+| ------------------------------- | --------------- | ------------------ | --------------- | --------------- |
+| `gen_ai.request.model`          | ✅              | ✅                 | ✅              | ✅              |
+| `gen_ai.request.temperature`    | ✅              | ✅                 | ✅              | ✅              |
+| `gen_ai.request.top_p`          | ✅              | ✅                 | ✅ (p)          | ✅              |
+| `gen_ai.request.top_k`          | ✅              | —                  | —               | —               |
+| `gen_ai.request.max_tokens`     | ✅              | ✅ (maxTokenCount) | ✅              | ✅              |
+| `gen_ai.request.stop_sequences` | ✅              | —                  | ✅              | —               |
+| `gen_ai.provider.name`          | `"aws.bedrock"` | `"aws.bedrock"`    | `"aws.bedrock"` | `"aws.bedrock"` |
 
 ### Response Attributes
 
-| Attribute | Anthropic | Amazon | Cohere | AI21 |
-|-----------|-----------|--------|--------|------|
-| `gen_ai.response.model` | ✅ | — | — | — |
-| `gen_ai.response.finish_reasons` | stop_reason mapped | completionReason | finish_reason | finishReason |
-| `gen_ai.usage.input_tokens` | ✅ | ✅ (inputTextTokenCount) | — | — |
-| `gen_ai.usage.output_tokens` | ✅ | ✅ (results[0].tokenCount) | — | ✅ (tokens.length) |
+| Attribute                        | Anthropic          | Amazon                     | Cohere        | AI21               |
+| -------------------------------- | ------------------ | -------------------------- | ------------- | ------------------ |
+| `gen_ai.response.model`          | ✅                 | —                          | —             | —                  |
+| `gen_ai.response.finish_reasons` | stop_reason mapped | completionReason           | finish_reason | finishReason       |
+| `gen_ai.usage.input_tokens`      | ✅                 | ✅ (inputTextTokenCount)   | —             | —                  |
+| `gen_ai.usage.output_tokens`     | ✅                 | ✅ (results[0].tokenCount) | —             | ✅ (tokens.length) |
 
 ### Additional Attributes
 
-| Attribute | Description |
-|-----------|-------------|
+| Attribute                | Description                                         |
+| ------------------------ | --------------------------------------------------- |
 | `gen_ai.provider.family` | Model family name (e.g., `"anthropic"`, `"amazon"`) |
-| `aws.region` | AWS region (when configured) |
+| `aws.region`             | AWS region (when configured)                        |
 
 ### Cost Attributes (when `trackCosts: true`)
 
-| Attribute | Description |
-|-----------|-------------|
-| `llm.cost.total` | Total cost in USD |
-| `llm.cost.input` | Input token cost |
-| `llm.cost.output` | Output token cost |
+| Attribute           | Description                    |
+| ------------------- | ------------------------------ |
+| `llm.cost.total`    | Total cost in USD              |
+| `llm.cost.input`    | Input token cost               |
+| `llm.cost.output`   | Output token cost              |
 | `llm.cost.currency` | Currency code (always `"USD"`) |
 
 ### Span Events
 
-| Event | When |
-|-------|------|
+| Event           | When                                                          |
+| --------------- | ------------------------------------------------------------- |
 | `gen_ai.choice` | Response processing (with finish_reason from mapped response) |
 
 ## API Reference
@@ -128,10 +130,10 @@ new BedrockInstrumentation({
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `instrument(client)` | Wrap `client.send()` to intercept `InvokeModelCommand` |
-| `uninstrument(client)` | Restore the original `send()` method |
+| Method                 | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `instrument(client)`   | Wrap `client.send()` to intercept `InvokeModelCommand` |
+| `uninstrument(client)` | Restore the original `send()` method                   |
 
 ### `BedrockTokenCounter` (class)
 
@@ -139,7 +141,7 @@ Family-aware token estimation:
 
 ```typescript
 const counter = new BedrockTokenCounter();
-counter.countTokens("Hello, world!", "anthropic.claude-3-sonnet");
+counter.countTokens('Hello, world!', 'anthropic.claude-3-sonnet');
 // ~4 chars/token for anthropic/amazon, ~4.5 for cohere, word-based for ai21
 counter.clearCache();
 ```
@@ -147,7 +149,11 @@ counter.clearCache();
 ### Attribute Mappers
 
 ```typescript
-import { mapBedrockRequest, mapBedrockResponse, mapBedrockError } from "@reaatech/otel-genai-semconv-bedrock";
+import {
+  mapBedrockRequest,
+  mapBedrockResponse,
+  mapBedrockError,
+} from '@reaatech/otel-genai-semconv-bedrock';
 
 const requestAttrs = mapBedrockRequest({ modelId, body }, modelId);
 const responseAttrs = mapBedrockResponse(bodyString, modelId);
@@ -160,7 +166,7 @@ const errorAttrs = mapBedrockError(apiError);
 
 ```typescript
 new BedrockInstrumentation({
-  trackModelFamilies: ["anthropic", "amazon"],  // only instrument these families
+  trackModelFamilies: ['anthropic', 'amazon'], // only instrument these families
 }).instrument(client);
 ```
 
@@ -168,7 +174,7 @@ new BedrockInstrumentation({
 
 ```typescript
 new BedrockInstrumentation({
-  region: "us-east-1",  // attached as aws.region span attribute
+  region: 'us-east-1', // attached as aws.region span attribute
 }).instrument(client);
 ```
 
@@ -178,10 +184,10 @@ new BedrockInstrumentation({
 new BedrockInstrumentation({
   onStart: (span, request) => {
     const body = JSON.parse(request.body);
-    span.setAttribute("bedrock.model_family", request.modelId.split(".")[0]);
+    span.setAttribute('bedrock.model_family', request.modelId.split('.')[0]);
   },
   onEnd: (span, response) => {
-    span.setAttribute("bedrock.request_id", response.$metadata?.requestId);
+    span.setAttribute('bedrock.request_id', response.$metadata?.requestId);
   },
 }).instrument(client);
 ```
@@ -198,7 +204,7 @@ Response bodies from Bedrock are `Uint8Array`. The instrumentation automatically
 
 ```typescript
 // No special handling needed — the instrumentation decodes binary responses
-const response = await client.send(new InvokeModelCommand({ modelId: "...", body: "..." }));
+const response = await client.send(new InvokeModelCommand({ modelId: '...', body: '...' }));
 // { body: <Uint8Array>, output: { body: <Uint8Array> } } → auto-decoded to JSON
 ```
 

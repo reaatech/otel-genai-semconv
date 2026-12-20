@@ -35,19 +35,19 @@ const response = await model.generateContent({
 
 ## Captured Attributes
 
-| Attribute | Source |
-|-----------|--------|
-| `gen_ai.request.model` | Model name from request |
-| `gen_ai.request.temperature` | Generation config temperature |
-| `gen_ai.request.max_tokens` | Generation config maxOutputTokens |
-| `gen_ai.request.top_p` | Generation config topP |
-| `gen_ai.request.top_k` | Generation config topK |
-| `gen_ai.response.model` | Model version from response |
-| `gen_ai.usage.input_tokens` | usageMetadata.promptTokenCount |
-| `gen_ai.usage.output_tokens` | usageMetadata.candidatesTokenCount |
+| Attribute                        | Source                             |
+| -------------------------------- | ---------------------------------- |
+| `gen_ai.request.model`           | Model name from request            |
+| `gen_ai.request.temperature`     | Generation config temperature      |
+| `gen_ai.request.max_tokens`      | Generation config maxOutputTokens  |
+| `gen_ai.request.top_p`           | Generation config topP             |
+| `gen_ai.request.top_k`           | Generation config topK             |
+| `gen_ai.response.model`          | Model version from response        |
+| `gen_ai.usage.input_tokens`      | usageMetadata.promptTokenCount     |
+| `gen_ai.usage.output_tokens`     | usageMetadata.candidatesTokenCount |
 | `gen_ai.response.finish_reasons` | candidates[].finishReason (mapped) |
-| `gcp.project_id` | GCP project for cost attribution |
-| `gcp.location` | GCP region |
+| `gcp.project_id`                 | GCP project for cost attribution   |
+| `gcp.location`                   | GCP region                         |
 
 ## Events
 
@@ -58,13 +58,13 @@ const response = await model.generateContent({
 
 ## Finish Reason Mapping
 
-| Vertex AI | OTel |
-|-----------|------|
-| `STOP` | `stop` |
-| `MAX_TOKENS` | `length` |
-| `SAFETY` | `content_filter` |
+| Vertex AI    | OTel             |
+| ------------ | ---------------- |
+| `STOP`       | `stop`           |
+| `MAX_TOKENS` | `length`         |
+| `SAFETY`     | `content_filter` |
 | `RECITATION` | `content_filter` |
-| `OTHER` | `unknown` |
+| `OTHER`      | `unknown`        |
 
 ## Cost Tracking
 

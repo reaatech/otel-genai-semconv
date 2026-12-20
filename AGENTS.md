@@ -1,4 +1,5 @@
 ---
+
 agent_id: "otel-genai-semconv"
 display_name: "OTel GenAI SemConv"
 version: "0.1.0"
@@ -55,15 +56,15 @@ core
 
 ### Key Components
 
-| Component | Package | Purpose |
-|-----------|---------|---------|
-| **Provider Wrappers** | `packages/{openai,anthropic,vertexai,bedrock}/` | Instrumented SDK wrappers for each LLM provider |
-| **Semantic Convention Core** | `packages/core/` | Types, constants, schemas, span builder, attribute mapper |
-| **Instrumentation Framework** | `packages/instrumentation/` | Tracer, hooks, streaming, error handling, retry, circuit breaker |
-| **Token Counter** | `packages/utils/` | Token counting with provider-specific implementations |
-| **Cost Calculator** | `packages/utils/` | Cost tracking based on token usage |
-| **Dashboard Exporters** | `packages/exporters/` | Export to Phoenix, Langfuse, Cloud Trace |
-| **Observability** | `packages/observability/` | Logging, OTel SDK setup, metrics, health checks |
+| Component                     | Package                                         | Purpose                                                          |
+| ----------------------------- | ----------------------------------------------- | ---------------------------------------------------------------- |
+| **Provider Wrappers**         | `packages/{openai,anthropic,vertexai,bedrock}/` | Instrumented SDK wrappers for each LLM provider                  |
+| **Semantic Convention Core**  | `packages/core/`                                | Types, constants, schemas, span builder, attribute mapper        |
+| **Instrumentation Framework** | `packages/instrumentation/`                     | Tracer, hooks, streaming, error handling, retry, circuit breaker |
+| **Token Counter**             | `packages/utils/`                               | Token counting with provider-specific implementations            |
+| **Cost Calculator**           | `packages/utils/`                               | Cost tracking based on token usage                               |
+| **Dashboard Exporters**       | `packages/exporters/`                           | Export to Phoenix, Langfuse, Cloud Trace                         |
+| **Observability**             | `packages/observability/`                       | Logging, OTel SDK setup, metrics, health checks                  |
 
 ### Tooling
 
@@ -142,6 +143,7 @@ instrumentation.instrument(client);
 ```
 
 **Captured Attributes:**
+
 - `gen_ai.request.model` — model name
 - `gen_ai.request.temperature` — sampling temperature
 - `gen_ai.request.max_tokens` — max tokens limit
@@ -167,6 +169,7 @@ const instrumentation = new AnthropicInstrumentation({
 ```
 
 **Captured Attributes:**
+
 - `gen_ai.request.model` — model name
 - `gen_ai.request.max_tokens` — max tokens
 - `gen_ai.response.model` — actual model
@@ -190,6 +193,7 @@ const instrumentation = new VertexAIInstrumentation({
 ```
 
 **Captured Attributes:**
+
 - `gen_ai.request.model` — model name
 - `gen_ai.request.temperature` — temperature
 - `gen_ai.response.model` — actual model
@@ -213,6 +217,7 @@ const instrumentation = new BedrockInstrumentation({
 ```
 
 **Captured Attributes:**
+
 - `gen_ai.request.model` — model ID
 - `gen_ai.response.model` — actual model
 - `gen_ai.response.finish_reasons` — completion reason
@@ -226,32 +231,32 @@ const instrumentation = new BedrockInstrumentation({
 
 ### Standard Attributes
 
-| Attribute | Type | Description | Example |
-|-----------|------|-------------|---------|
-| `gen_ai.request.model` | string | Requested model | "gpt-4-turbo" |
-| `gen_ai.request.temperature` | double | Sampling temperature | 0.7 |
-| `gen_ai.request.top_p` | double | Top-p sampling | 0.9 |
-| `gen_ai.request.max_tokens` | int | Max tokens to generate | 1024 |
-| `gen_ai.request.streaming` | boolean | Whether streaming | true |
-| `gen_ai.response.model` | string | Actual model used | "gpt-4-turbo-2024-04-09" |
-| `gen_ai.response.id` | string | Response ID | "chatcmpl-123" |
-| `gen_ai.response.finish_reasons` | string[] | Finish reasons | ["stop"] |
-| `gen_ai.usage.input_tokens` | int | Input tokens | 50 |
-| `gen_ai.usage.output_tokens` | int | Output tokens | 100 |
-| `llm.cost.total` | double | Total cost USD | 0.0045 |
-| `llm.cost.input` | double | Input cost USD | 0.0015 |
-| `llm.cost.output` | double | Output cost USD | 0.003 |
+| Attribute                        | Type     | Description            | Example                  |
+| -------------------------------- | -------- | ---------------------- | ------------------------ |
+| `gen_ai.request.model`           | string   | Requested model        | "gpt-4-turbo"            |
+| `gen_ai.request.temperature`     | double   | Sampling temperature   | 0.7                      |
+| `gen_ai.request.top_p`           | double   | Top-p sampling         | 0.9                      |
+| `gen_ai.request.max_tokens`      | int      | Max tokens to generate | 1024                     |
+| `gen_ai.request.streaming`       | boolean  | Whether streaming      | true                     |
+| `gen_ai.response.model`          | string   | Actual model used      | "gpt-4-turbo-2024-04-09" |
+| `gen_ai.response.id`             | string   | Response ID            | "chatcmpl-123"           |
+| `gen_ai.response.finish_reasons` | string[] | Finish reasons         | ["stop"]                 |
+| `gen_ai.usage.input_tokens`      | int      | Input tokens           | 50                       |
+| `gen_ai.usage.output_tokens`     | int      | Output tokens          | 100                      |
+| `llm.cost.total`                 | double   | Total cost USD         | 0.0045                   |
+| `llm.cost.input`                 | double   | Input cost USD         | 0.0015                   |
+| `llm.cost.output`                | double   | Output cost USD        | 0.003                    |
 
 ### Events
 
 Instrumentations emit these events:
 
-| Event | Attributes | Description |
-|-------|------------|-------------|
-| `gen_ai.choice` | `index`, `finish_reason`, `message` | Individual choice |
-| `gen_ai.system.message` | `content` | System message content |
-| `gen_ai.user.message` | `content` | User message content |
-| `gen_ai.assistant.message` | `content` | Assistant response |
+| Event                      | Attributes                          | Description            |
+| -------------------------- | ----------------------------------- | ---------------------- |
+| `gen_ai.choice`            | `index`, `finish_reason`, `message` | Individual choice      |
+| `gen_ai.system.message`    | `content`                           | System message content |
+| `gen_ai.user.message`      | `content`                           | User message content   |
+| `gen_ai.assistant.message` | `content`                           | Assistant response     |
 
 ### Custom Attributes
 
@@ -295,6 +300,7 @@ for await (const chunk of stream) {
 ```
 
 **Streaming-Specific Attributes:**
+
 - `gen_ai.streaming.time_to_first_token_ms` — latency to first chunk
 - `gen_ai.streaming.total_duration_ms` — total streaming time
 - `gen_ai.streaming.chunk_count` — number of chunks received
@@ -326,6 +332,7 @@ console.log(`Cost: $${cost.total.toFixed(6)}`);
 ```
 
 **Cost Attributes in Spans:**
+
 - `llm.cost.total` — total cost in USD
 - `llm.cost.input` — input token cost
 - `llm.cost.output` — output token cost
@@ -381,9 +388,7 @@ The instrumentation automatically redacts PII from spans:
 import { PIIRedactor } from '@reaatech/otel-genai-semconv-utils';
 
 const redactor = new PIIRedactor({
-  customPatterns: [
-    { pattern: /\b\d{3}-\d{2}-\d{4}\b/g, replacement: '[REDACTED_SSN]' },
-  ],
+  customPatterns: [{ pattern: /\b\d{3}-\d{2}-\d{4}\b/g, replacement: '[REDACTED_SSN]' }],
   redactMessageContent: false,
   hashInsteadOfRedact: false,
 });
@@ -425,24 +430,24 @@ All instrumentation events are logged with context:
 
 The instrumentation exports these metrics:
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `genai.requests.total` | Counter | `provider`, `model`, `status` | Total requests |
-| `genai.request.duration_ms` | Histogram | `provider`, `model` | Request latency |
-| `genai.tokens.input` | Counter | `provider`, `model` | Input tokens |
-| `genai.tokens.output` | Counter | `provider`, `model` | Output tokens |
-| `genai.cost.total` | Histogram | `provider`, `model` | Cost per request |
-| `genai.errors.total` | Counter | `provider`, `error_type` | Error count |
+| Metric                      | Type      | Labels                        | Description      |
+| --------------------------- | --------- | ----------------------------- | ---------------- |
+| `genai.requests.total`      | Counter   | `provider`, `model`, `status` | Total requests   |
+| `genai.request.duration_ms` | Histogram | `provider`, `model`           | Request latency  |
+| `genai.tokens.input`        | Counter   | `provider`, `model`           | Input tokens     |
+| `genai.tokens.output`       | Counter   | `provider`, `model`           | Output tokens    |
+| `genai.cost.total`          | Histogram | `provider`, `model`           | Cost per request |
+| `genai.errors.total`        | Counter   | `provider`, `error_type`      | Error count      |
 
 ### Tracing
 
 Each LLM call creates a trace with spans:
 
-| Span | Attributes |
-|------|------------|
-| `gen_ai.chat.completion` | model, temperature, max_tokens, etc. |
-| `gen_ai.embedding` (if applicable) | model, dimensions |
-| `gen_ai.tool_call` (if applicable) | tool_name, tool_input |
+| Span                               | Attributes                           |
+| ---------------------------------- | ------------------------------------ |
+| `gen_ai.chat.completion`           | model, temperature, max_tokens, etc. |
+| `gen_ai.embedding` (if applicable) | model, dimensions                    |
+| `gen_ai.tool_call` (if applicable) | tool_name, tool_input                |
 
 ---
 

@@ -44,8 +44,8 @@ export function mapOpenAIRequest(request: ChatCompletionCreateParams): Record<st
   }
 
   if (request.tools && request.tools.length > 0) {
-    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOOL_NAMES] = request.tools.map(
-      (t) => t.function?.name || t.type,
+    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOOL_NAMES] = request.tools.map((tool) =>
+      tool.type === 'function' ? tool.function.name : tool.type,
     );
   }
 

@@ -1,5 +1,4 @@
-import type { SpanExporter } from '@opentelemetry/sdk-trace-base';
-import type { ReadableSpan } from '@opentelemetry/sdk-trace-base';
+import type { ReadableSpan, SpanExporter } from '@opentelemetry/sdk-trace-base';
 
 const ExportResultCode = { SUCCESS: 0, FAILED: 1 } as const;
 
@@ -8,6 +7,20 @@ export interface CloudTraceExporterConfig {
   serviceName?: string;
   region?: string;
   maxSpans?: number;
+}
+
+interface CloudTraceSpan {
+  projectId: string;
+  traceId: string;
+  spanId: string;
+  parentSpanId: string;
+  name: string;
+  startTime: string;
+  endTime: string;
+  attributes: Record<string, string | number | boolean>;
+  displayName: { value: string; truncatedByteCount: number };
+  spanKind: string;
+  spanStatus: { code: string; message?: string };
 }
 
 export class CloudTraceExporter implements SpanExporter {
@@ -49,7 +62,7 @@ export class CloudTraceExporter implements SpanExporter {
     }
   }
 
-  getCloudTraceFormat(): unknown[] {
+  getCloudTraceFormat(): CloudTraceSpan[] {
     return this.spans.map((span) => ({
       projectId: this.config.projectId,
       traceId: span.spanContext().traceId,

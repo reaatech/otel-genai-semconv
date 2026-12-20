@@ -1,6 +1,6 @@
 import { type AttributeValue, type Span, SpanStatusCode, trace } from '@opentelemetry/api';
-import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import type { PricingInfo } from '@reaatech/otel-genai-semconv-core';
+import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import { CostCalculator } from '@reaatech/otel-genai-semconv-utils';
 import {
   type GenerateContentRequest,
@@ -10,7 +10,7 @@ import {
 } from './attribute-mapper.js';
 
 type GenerativeModel = {
-  generateContent: (req: unknown) => Promise<GenerateContentResponse>;
+  generateContent: (req: GenerateContentRequest | string) => Promise<GenerateContentResponse>;
   model?: string;
 };
 
@@ -56,8 +56,10 @@ export class VertexAIInstrumentation {
 
     const originalGenerateContent = model.generateContent.bind(model);
 
-    model.generateContent = async (req: unknown): Promise<GenerateContentResponse> => {
-      const request = req as GenerateContentRequest | string;
+    model.generateContent = async (
+      req: GenerateContentRequest | string,
+    ): Promise<GenerateContentResponse> => {
+      const request = req;
       const normalizedRequest =
         typeof request === 'string'
           ? { contents: [{ role: 'user', parts: [{ text: request }] }] }

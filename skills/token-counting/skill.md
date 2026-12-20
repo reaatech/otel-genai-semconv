@@ -28,6 +28,7 @@ const tokens = counter.countTokens('Hello, world!', 'gpt-4');
 ```
 
 Encoding selection:
+
 - `o200k_base` for GPT-4 and newer models
 - `cl100k_base` for GPT-3.5
 

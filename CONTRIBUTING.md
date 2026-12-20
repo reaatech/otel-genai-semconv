@@ -35,6 +35,7 @@ npm run build
 ### Pre-commit Hooks
 
 The project uses Husky for pre-commit hooks that run:
+
 - ESLint
 - TypeScript type checking
 - Prettier formatting

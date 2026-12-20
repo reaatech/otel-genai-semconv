@@ -1,11 +1,13 @@
 # Dashboard Export
 
 ## Capability
+
 Export telemetry data to Phoenix, Langfuse, and Cloud Trace using the OTel span exporters from `@reaatech/otel-genai-semconv-exporters`.
 
 ## Usage Examples
 
 ### Example 1: Phoenix Export
+
 ```typescript
 import { PhoenixExporter } from '@reaatech/otel-genai-semconv-exporters';
 
@@ -16,6 +18,7 @@ const exporter = new PhoenixExporter({
 ```
 
 ### Example 2: Langfuse Export
+
 ```typescript
 import { LangfuseExporter } from '@reaatech/otel-genai-semconv-exporters';
 
@@ -27,6 +30,7 @@ const exporter = new LangfuseExporter({
 ```
 
 ### Example 3: Cloud Trace Export
+
 ```typescript
 import { CloudTraceExporter } from '@reaatech/otel-genai-semconv-exporters';
 
@@ -39,6 +43,7 @@ const exporter = new CloudTraceExporter({
 ## Dashboard Panels
 
 ### Phoenix Dashboard
+
 - LLM call latency heatmaps
 - Token usage breakdown by model
 - Cost per request tracking
@@ -47,6 +52,7 @@ const exporter = new CloudTraceExporter({
 - Time-to-first-token metrics
 
 ### Langfuse Dashboard
+
 - Model performance comparison
 - Cost tracking per project/team
 - Usage trends and anomalies
@@ -54,6 +60,7 @@ const exporter = new CloudTraceExporter({
 - Latency percentiles
 
 ### Cloud Trace Dashboard
+
 - GenAI span latency percentiles (p50, p90, p95, p99)
 - Token consumption metrics
 - Cost attribution by service
@@ -61,18 +68,21 @@ const exporter = new CloudTraceExporter({
 - Provider health overview
 
 ## Error Handling
+
 - **Network error**: Retry with exponential backoff
 - **Authentication error**: Log error, skip export
 - **Rate limit**: Queue for later, respect retry-after header
 - **Invalid data**: Log warning, skip invalid traces
 
 ## Security Considerations
+
 - API keys stored in environment variables
 - TLS for all exports
 - PII redaction before export
 - Audit logging for all export operations
 
 ## Performance
+
 - Async export (non-blocking)
 - Batch processing for efficiency
 - Configurable batch size and interval

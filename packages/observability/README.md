@@ -28,18 +28,18 @@ pnpm add @reaatech/otel-genai-semconv-observability
 ## Quick Start
 
 ```typescript
-import { initOTelSDK, createLogger, initMetrics } from "@reaatech/otel-genai-semconv-observability";
+import { initOTelSDK, createLogger, initMetrics } from '@reaatech/otel-genai-semconv-observability';
 
 // Start the OTel SDK with OTLP export
-const sdk = initOTelSDK({ serviceName: "my-llm-app" });
+const sdk = initOTelSDK({ serviceName: 'my-llm-app' });
 await sdk.start();
 
 // Create a structured logger
-const logger = createLogger({ level: "info" });
-logger.info({ provider: "openai", model: "gpt-4" }, "LLM request started");
+const logger = createLogger({ level: 'info' });
+logger.info({ provider: 'openai', model: 'gpt-4' }, 'LLM request started');
 
 // Set up metrics
-const meterProvider = initMetrics({ serviceName: "my-llm-app" });
+const meterProvider = initMetrics({ serviceName: 'my-llm-app' });
 ```
 
 ## API Reference
@@ -52,21 +52,21 @@ Creates a configured `NodeSDK` instance with OTLP trace export. Does not start t
 
 ```typescript
 const sdk = initOTelSDK({
-  serviceName: "my-service",
-  serviceVersion: "1.0.0",
-  otlpEndpoint: "http://localhost:4318/v1/traces",
-  additionalResources: { "deployment.environment": "production" },
+  serviceName: 'my-service',
+  serviceVersion: '1.0.0',
+  otlpEndpoint: 'http://localhost:4318/v1/traces',
+  additionalResources: { 'deployment.environment': 'production' },
 });
 ```
 
 #### `OTelConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `serviceName` | `string` | `"otel-genai-semconv"` | Service name for resource attributes |
-| `serviceVersion` | `string` | `"1.0.0"` | Service version |
-| `otlpEndpoint` | `string` | `env.OTEL_EXPORTER_OTLP_ENDPOINT` or `localhost:4318` | OTLP HTTP trace endpoint |
-| `additionalResources` | `Record<string, string>` | — | Additional OTel resource attributes |
+| Property              | Type                     | Default                                               | Description                          |
+| --------------------- | ------------------------ | ----------------------------------------------------- | ------------------------------------ |
+| `serviceName`         | `string`                 | `"otel-genai-semconv"`                                | Service name for resource attributes |
+| `serviceVersion`      | `string`                 | `"1.0.0"`                                             | Service version                      |
+| `otlpEndpoint`        | `string`                 | `env.OTEL_EXPORTER_OTLP_ENDPOINT` or `localhost:4318` | OTLP HTTP trace endpoint             |
+| `additionalResources` | `Record<string, string>` | —                                                     | Additional OTel resource attributes  |
 
 #### `startOTelSDK(config?): Promise<NodeSDK>`
 
@@ -84,28 +84,28 @@ Creates a configured Pino logger instance.
 
 ```typescript
 const logger = createLogger({
-  level: "debug",
+  level: 'debug',
   prettyPrint: true,
-  serviceName: "my-llm-app",
+  serviceName: 'my-llm-app',
 });
 ```
 
 #### `LoggerConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `level` | `string` | `env.LOG_LEVEL` or `"info"` | Minimum log level (`trace`, `debug`, `info`, `warn`, `error`, `fatal`) |
-| `prettyPrint` | `boolean` | `NODE_ENV !== "production"` | Enable pino-pretty for human-readable output |
-| `serviceName` | `string` | `"otel-genai-semconv"` | Service name in log context |
+| Property      | Type      | Default                     | Description                                                            |
+| ------------- | --------- | --------------------------- | ---------------------------------------------------------------------- |
+| `level`       | `string`  | `env.LOG_LEVEL` or `"info"` | Minimum log level (`trace`, `debug`, `info`, `warn`, `error`, `fatal`) |
+| `prettyPrint` | `boolean` | `NODE_ENV !== "production"` | Enable pino-pretty for human-readable output                           |
+| `serviceName` | `string`  | `"otel-genai-semconv"`      | Service name in log context                                            |
 
 #### `logGenAIEvent(logger, level, message, context?)`
 
 Log a GenAI event with structured context:
 
 ```typescript
-logGenAIEvent(logger, "info", "LLM request completed", {
-  provider: "openai",
-  model: "gpt-4",
+logGenAIEvent(logger, 'info', 'LLM request completed', {
+  provider: 'openai',
+  model: 'gpt-4',
   inputTokens: 50,
   outputTokens: 100,
   costUsd: 0.0045,
@@ -116,17 +116,17 @@ logGenAIEvent(logger, "info", "LLM request completed", {
 
 #### `LogContext`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `traceId` | `string` | OTel trace ID |
-| `spanId` | `string` | OTel span ID |
-| `provider` | `string` | LLM provider name |
-| `model` | `string` | Model name |
-| `inputTokens` | `number` | Input token count |
-| `outputTokens` | `number` | Output token count |
-| `costUsd` | `number` | Cost in USD |
-| `durationMs` | `number` | Request duration in ms |
-| `error` | `string` | Error message |
+| Property       | Type     | Description            |
+| -------------- | -------- | ---------------------- |
+| `traceId`      | `string` | OTel trace ID          |
+| `spanId`       | `string` | OTel span ID           |
+| `provider`     | `string` | LLM provider name      |
+| `model`        | `string` | Model name             |
+| `inputTokens`  | `number` | Input token count      |
+| `outputTokens` | `number` | Output token count     |
+| `costUsd`      | `number` | Cost in USD            |
+| `durationMs`   | `number` | Request duration in ms |
+| `error`        | `string` | Error message          |
 
 ### Metrics
 
@@ -138,15 +138,15 @@ Creates a `MeterProvider` with periodic console export.
 
 Creates pre-configured metric instruments:
 
-| Instrument | Type | Name | Description |
-|-----------|------|------|-------------|
-| `requestsTotal` | Counter | `genai.requests.total` | Total LLM requests |
-| `requestDuration` | Histogram | `genai.request.duration_ms` | Request latency in ms |
-| `tokensInput` | Counter | `genai.tokens.input` | Input tokens consumed |
-| `tokensOutput` | Counter | `genai.tokens.output` | Output tokens generated |
-| `costTotal` | Histogram | `genai.cost.total` | Cost per request in USD |
-| `errorsTotal` | Counter | `genai.errors.total` | Total errors |
-| `streamingTTFT` | Histogram | `genai.streaming.time_to_first_token_ms` | Time to first token in ms |
+| Instrument        | Type      | Name                                     | Description               |
+| ----------------- | --------- | ---------------------------------------- | ------------------------- |
+| `requestsTotal`   | Counter   | `genai.requests.total`                   | Total LLM requests        |
+| `requestDuration` | Histogram | `genai.request.duration_ms`              | Request latency in ms     |
+| `tokensInput`     | Counter   | `genai.tokens.input`                     | Input tokens consumed     |
+| `tokensOutput`    | Counter   | `genai.tokens.output`                    | Output tokens generated   |
+| `costTotal`       | Histogram | `genai.cost.total`                       | Cost per request in USD   |
+| `errorsTotal`     | Counter   | `genai.errors.total`                     | Total errors              |
+| `streamingTTFT`   | Histogram | `genai.streaming.time_to_first_token_ms` | Time to first token in ms |
 
 ### Health Checks
 
@@ -161,11 +161,11 @@ const result = await performHealthCheck({ memoryThresholdMB: 512 });
 
 #### `HealthCheckConfig`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `checkOTelSDK` | `boolean` | `true` | Verify OTel tracer is operational |
-| `checkExporterConnectivity` | `boolean` | `false` | Verify exporter connectivity |
-| `memoryThresholdMB` | `number` | `512` | Heap threshold for memory health |
+| Property                    | Type      | Default | Description                       |
+| --------------------------- | --------- | ------- | --------------------------------- |
+| `checkOTelSDK`              | `boolean` | `true`  | Verify OTel tracer is operational |
+| `checkExporterConnectivity` | `boolean` | `false` | Verify exporter connectivity      |
+| `memoryThresholdMB`         | `number`  | `512`   | Heap threshold for memory health  |
 
 #### `createHealthCheckHandler(config?)`
 
@@ -176,13 +176,16 @@ Returns an HTTP handler suitable for Express/Hono health endpoints. Returns 200 
 ### Structured Context Logging
 
 ```typescript
-const logger = createLogger({ serviceName: "llm-gateway" });
+const logger = createLogger({ serviceName: 'llm-gateway' });
 
-logger.info({
-  provider: "openai",
-  model: "gpt-4",
-  requestId: "req-abc123",
-}, "Processing completion request");
+logger.info(
+  {
+    provider: 'openai',
+    model: 'gpt-4',
+    requestId: 'req-abc123',
+  },
+  'Processing completion request',
+);
 ```
 
 ### Error Logging
@@ -191,13 +194,14 @@ logger.info({
 try {
   await client.chat.completions.create(params);
 } catch (err) {
-  logger.error({ err, provider: "openai" }, "LLM request failed");
+  logger.error({ err, provider: 'openai' }, 'LLM request failed');
 }
 ```
 
 ### Production vs Development
 
 The logger automatically switches behavior:
+
 - **Development** (`NODE_ENV !== "production"`): colorized, human-readable output via `pino-pretty`
 - **Production** (`NODE_ENV === "production"`): raw JSON for log aggregators (Datadog, CloudWatch, ELK)
 

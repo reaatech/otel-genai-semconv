@@ -1,5 +1,5 @@
-import { type Span, type Tracer, context, propagation, trace } from '@opentelemetry/api';
 import type { Context, SpanOptions } from '@opentelemetry/api';
+import { context, propagation, type Span, type Tracer, trace } from '@opentelemetry/api';
 
 export class TracerManager {
   private readonly tracerName: string;

@@ -5,22 +5,26 @@ This example demonstrates how to instrument streaming LLM calls with `otel-genai
 ## Setup
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Set environment variables:
+
    ```bash
    export OPENAI_API_KEY=your-openai-api-key
    export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces
    ```
 
 3. Start the OTel collector and Jaeger (from repo root):
+
    ```bash
    docker-compose up -d otel-collector jaeger
    ```
 
 4. Run the example:
+
    ```bash
    npm start
    ```
@@ -44,29 +48,32 @@ This example demonstrates how to instrument streaming LLM calls with `otel-genai
 
 The instrumentation captures these additional attributes for streaming responses:
 
-| Attribute | Type | Description |
-|-----------|------|-------------|
-| `gen_ai.streaming.time_to_first_token_ms` | int | Milliseconds to first chunk |
-| `gen_ai.streaming.total_duration_ms` | int | Total streaming time |
-| `gen_ai.streaming.chunk_count` | int | Number of chunks received |
+| Attribute                                 | Type | Description                 |
+| ----------------------------------------- | ---- | --------------------------- |
+| `gen_ai.streaming.time_to_first_token_ms` | int  | Milliseconds to first chunk |
+| `gen_ai.streaming.total_duration_ms`      | int  | Total streaming time        |
+| `gen_ai.streaming.chunk_count`            | int  | Number of chunks received   |
 
 ## Benefits of Streaming Instrumentation
 
 ### Performance Monitoring
 
 Track time-to-first-token to identify latency issues:
+
 - High TTFT may indicate model overload or network issues
 - Compare TTFT across models and providers
 
 ### Cost Accuracy
 
 Token counting across streaming chunks ensures accurate cost tracking:
+
 - Accumulate tokens as chunks arrive
 - Calculate final cost when stream completes
 
 ### Error Handling
 
 Proper span lifecycle even when streaming fails:
+
 - Capture partial responses on error
 - Track error type and timing
 

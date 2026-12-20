@@ -1,5 +1,9 @@
-import type { CostData, PricingInfo, ProviderType } from '@reaatech/otel-genai-semconv-core';
-import type { TokenUsage } from '@reaatech/otel-genai-semconv-core';
+import type {
+  CostData,
+  PricingInfo,
+  ProviderType,
+  TokenUsage,
+} from '@reaatech/otel-genai-semconv-core';
 
 const DEFAULT_PRICING: Record<string, Record<string, PricingInfo>> = {
   openai: {

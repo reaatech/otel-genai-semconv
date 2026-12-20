@@ -7,17 +7,20 @@ This guide covers setting up dashboards for LLM observability using Phoenix, Lan
 ### Setup
 
 1. Start Phoenix:
+
    ```bash
    docker run -p 6006:6006 arizephoenix/phoenix
    ```
 
 2. Import the dashboard:
+
    ```bash
    # Copy dashboard definition
    cp dashboards/phoenix/llm-observability.json /path/to/phoenix/dashboards/
    ```
 
 3. Or use the exporter:
+
    ```typescript
    import { PhoenixExporter } from 'otel-genai-semconv/phoenix';
 
@@ -43,11 +46,13 @@ This guide covers setting up dashboards for LLM observability using Phoenix, Lan
 1. Deploy Langfuse (cloud or self-hosted)
 
 2. Import the dashboard:
+
    ```bash
    cp dashboards/langfuse/llm-performance.yaml /path/to/langfuse/dashboards/
    ```
 
 3. Or use the exporter:
+
    ```typescript
    import { LangfuseExporter } from 'otel-genai-semconv/langfuse';
 
@@ -73,11 +78,13 @@ This guide covers setting up dashboards for LLM observability using Phoenix, Lan
 1. Enable Cloud Trace API in your GCP project
 
 2. Import the dashboard:
+
    ```bash
    cp dashboards/cloud-trace/genai-metrics.json /path/to/cloud-monitoring/dashboards/
    ```
 
 3. Or use the exporter:
+
    ```typescript
    import { CloudTraceExporter } from 'otel-genai-semconv/cloud-trace';
 
@@ -114,14 +121,14 @@ datasources:
 
 ### Key Metrics to Track
 
-| Metric | Description | Alert Threshold |
-|--------|-------------|-----------------|
-| `genai.requests.total` | Total requests | Sudden drop |
-| `genai.request.duration_ms` | Request latency | p95 > 5s |
-| `genai.tokens.input` | Input tokens | Budget exceeded |
-| `genai.tokens.output` | Output tokens | Unexpected spike |
-| `genai.cost.total` | Cost per request | Budget exceeded |
-| `genai.errors.total` | Error count | Error rate > 1% |
+| Metric                      | Description      | Alert Threshold  |
+| --------------------------- | ---------------- | ---------------- |
+| `genai.requests.total`      | Total requests   | Sudden drop      |
+| `genai.request.duration_ms` | Request latency  | p95 > 5s         |
+| `genai.tokens.input`        | Input tokens     | Budget exceeded  |
+| `genai.tokens.output`       | Output tokens    | Unexpected spike |
+| `genai.cost.total`          | Cost per request | Budget exceeded  |
+| `genai.errors.total`        | Error count      | Error rate > 1%  |
 
 ## References
 

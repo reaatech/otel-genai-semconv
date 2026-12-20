@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@reaatech/otel-genai-semconv-core": ["./packages/core/src/index.ts"],
       "@reaatech/otel-genai-semconv-instrumentation": ["./packages/instrumentation/src/index.ts"],

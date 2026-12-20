@@ -1,5 +1,4 @@
-import type { SpanExporter } from '@opentelemetry/sdk-trace-base';
-import type { ReadableSpan } from '@opentelemetry/sdk-trace-base';
+import type { ReadableSpan, SpanExporter } from '@opentelemetry/sdk-trace-base';
 
 const ExportResultCode = { SUCCESS: 0, FAILED: 1 } as const;
 
@@ -8,6 +7,18 @@ export interface PhoenixExporterConfig {
   datasetName?: string;
   includeEmbeddings?: boolean;
   maxSpans?: number;
+}
+
+interface PhoenixSpan {
+  trace_id: string;
+  span_id: string;
+  parent_span_id: string | undefined;
+  name: string;
+  start_time: number;
+  end_time: number;
+  status: { code?: number; message?: string };
+  attributes: Record<string, unknown>;
+  events: Array<{ name: string; time?: [number, number]; attributes?: Record<string, unknown> }>;
 }
 
 export class PhoenixExporter implements SpanExporter {
@@ -41,7 +52,7 @@ export class PhoenixExporter implements SpanExporter {
     }
   }
 
-  getPhoenixFormat(): unknown[] {
+  getPhoenixFormat(): PhoenixSpan[] {
     return this.spans.map((span) => ({
       trace_id: span.spanContext().traceId,
       span_id: span.spanContext().spanId,

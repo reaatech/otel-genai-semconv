@@ -133,30 +133,35 @@ core
 ## Design Principles
 
 ### 1. Spec Compliance First
+
 - All spans conform to OTel GenAI semantic conventions
 - Regular validation against evolving spec
 - Backward compatibility maintained
 - Forward compatibility through versioning
 
 ### 2. Provider Agnostic
+
 - Consistent telemetry across all providers
 - Unified interface for instrumentation
 - Provider-specific optimizations encapsulated
 - Easy to add new providers
 
 ### 3. Zero Overhead
+
 - Minimal performance impact (<5ms per request)
 - Async instrumentation where possible
 - Efficient token counting with caching
 - Batch processing for exports
 
 ### 4. Privacy by Design
+
 - Automatic PII redaction
 - No sensitive data in spans
 - Configurable data retention
 - Compliance-ready (GDPR, CCPA, HIPAA)
 
 ### 5. Production Ready
+
 - Battle-tested error handling
 - Graceful degradation on failures
 - Comprehensive observability
@@ -182,6 +187,7 @@ interface ProviderInstrumentation {
 ```
 
 **Instrumentation Flow:**
+
 1. Wrap provider's client methods
 2. On method call → create span with request attributes
 3. On response → add response attributes and events
@@ -189,6 +195,7 @@ interface ProviderInstrumentation {
 5. On stream end → finalize span with accumulated data
 
 **Key Features:**
+
 - **Double-instrumentation guard** — Symbol-based detection prevents duplicate spans when multiple instrumentations target the same client
 - **`uninstrument()` method** — Removes all wrappers for clean shutdown or re-instrumentation
 - **`onStart`/`onEnd` hooks** — Custom callbacks for adding business context to spans
@@ -215,6 +222,7 @@ Maps provider-specific response formats to OTel GenAI semconv:
 ```
 
 **Mapping Rules:**
+
 - Direct mapping for standard attributes
 - Provider-specific mapping for custom fields
 - Fallback to generic attributes when unavailable
@@ -245,6 +253,7 @@ Accurate token counting per provider:
 ```
 
 **Token Counting Methods:**
+
 1. **Provider API** — Use provider's token counting API (most accurate)
 2. **tiktoken** — Use tiktoken library for OpenAI models
 3. **Estimation** — Use character/word ratio for fallback
@@ -274,6 +283,7 @@ interface CostResult {
 ```
 
 **Pricing Data:**
+
 - Versioned pricing tables
 - Per-provider pricing (input/output differentiation)
 - Custom pricing override support
@@ -304,6 +314,7 @@ class SpanBuilder {
 ```
 
 **Span Structure:**
+
 ```
 gen_ai.chat.completion [span]
 ├── Attributes
@@ -417,6 +428,7 @@ class PIIRedactor {
 ```
 
 **Redaction Options:**
+
 - Redact message content (optional)
 - Hash instead of redact (for debugging)
 - Custom patterns for domain-specific PII
@@ -450,6 +462,7 @@ class PIIRedactor {
 ### Docker Compose (included)
 
 The repo includes a `docker/docker-compose.yml` with:
+
 - **otel-collector** — OTLP gRPC and HTTP endpoints
 - **jaeger** — Trace storage and UI
 - **phoenix** — LLM observability dashboard
@@ -459,16 +472,16 @@ The repo includes a `docker/docker-compose.yml` with:
 
 ## Failure Modes
 
-| Failure | Detection | Recovery |
-|---------|-----------|----------|
-| Provider API error | Non-2xx response | Capture error in span, set status to ERROR |
-| Token counting failure | Exception in counter | Fallback to estimation, log warning |
-| Cost calculation error | Invalid pricing data | Use default pricing, log error |
-| Export failure | Network error | Retry with backoff, buffer locally |
-| PII redaction failure | Regex error | Log error, continue without redaction |
-| Span creation failure | OTel SDK error | Log error, continue without tracing |
-| Memory pressure | High memory usage | Reduce batch size, increase export frequency |
-| Streaming error | Error during `next()` | Call `handler.error()`, finalize span with error status |
+| Failure                | Detection             | Recovery                                                |
+| ---------------------- | --------------------- | ------------------------------------------------------- |
+| Provider API error     | Non-2xx response      | Capture error in span, set status to ERROR              |
+| Token counting failure | Exception in counter  | Fallback to estimation, log warning                     |
+| Cost calculation error | Invalid pricing data  | Use default pricing, log error                          |
+| Export failure         | Network error         | Retry with backoff, buffer locally                      |
+| PII redaction failure  | Regex error           | Log error, continue without redaction                   |
+| Span creation failure  | OTel SDK error        | Log error, continue without tracing                     |
+| Memory pressure        | High memory usage     | Reduce batch size, increase export frequency            |
+| Streaming error        | Error during `next()` | Call `handler.error()`, finalize span with error status |
 
 ---
 
@@ -476,14 +489,14 @@ The repo includes a `docker/docker-compose.yml` with:
 
 ### Latency Impact
 
-| Operation | Added Latency |
-|-----------|---------------|
-| Span creation | <1ms |
-| Attribute mapping | <1ms |
-| Token counting (cached) | <1ms |
-| Token counting (uncached) | <5ms |
-| Cost calculation | <1ms |
-| Export (async) | 0ms (non-blocking) |
+| Operation                 | Added Latency      |
+| ------------------------- | ------------------ |
+| Span creation             | <1ms               |
+| Attribute mapping         | <1ms               |
+| Token counting (cached)   | <1ms               |
+| Token counting (uncached) | <5ms               |
+| Cost calculation          | <1ms               |
+| Export (async)            | 0ms (non-blocking) |
 
 **Total overhead per request: <5ms**
 

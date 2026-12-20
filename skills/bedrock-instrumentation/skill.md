@@ -31,32 +31,34 @@ const instrumentation = new BedrockInstrumentation({
 
 instrumentation.instrument(client);
 
-const response = await client.send(new InvokeModelCommand({
-  modelId: 'anthropic.claude-3-sonnet-20240229-v1:0',
-  body: JSON.stringify({ max_tokens: 200, messages: [{ role: 'user', content: 'Hello' }] }),
-}));
+const response = await client.send(
+  new InvokeModelCommand({
+    modelId: 'anthropic.claude-3-sonnet-20240229-v1:0',
+    body: JSON.stringify({ max_tokens: 200, messages: [{ role: 'user', content: 'Hello' }] }),
+  }),
+);
 ```
 
 ## Captured Attributes
 
-| Attribute | Source |
-|-----------|--------|
-| `gen_ai.request.model` | modelId from request |
-| `gen_ai.response.model` | Model ID from response (Anthropic only) |
-| `gen_ai.usage.input_tokens` | Family-specific extraction |
-| `gen_ai.usage.output_tokens` | Family-specific extraction |
-| `gen_ai.response.finish_reasons` | Family-specific stop reason mapping |
-| `gen_ai.provider.family` | Model family name (anthropic/amazon/cohere/ai21) |
-| `aws.region` | AWS region (when configured) |
+| Attribute                        | Source                                           |
+| -------------------------------- | ------------------------------------------------ |
+| `gen_ai.request.model`           | modelId from request                             |
+| `gen_ai.response.model`          | Model ID from response (Anthropic only)          |
+| `gen_ai.usage.input_tokens`      | Family-specific extraction                       |
+| `gen_ai.usage.output_tokens`     | Family-specific extraction                       |
+| `gen_ai.response.finish_reasons` | Family-specific stop reason mapping              |
+| `gen_ai.provider.family`         | Model family name (anthropic/amazon/cohere/ai21) |
+| `aws.region`                     | AWS region (when configured)                     |
 
 ## Supported Model Families
 
-| Provider | Models | Token Counting |
-|----------|--------|----------------|
+| Provider  | Models                     | Token Counting         |
+| --------- | -------------------------- | ---------------------- |
 | Anthropic | Claude 3 Opus/Sonnet/Haiku | Response usage objects |
-| Amazon | Titan Text | inputTextTokenCount |
-| Cohere | Command, Command Light | Estimation |
-| AI21 | Jurassic-2 | tokens array length |
+| Amazon    | Titan Text                 | inputTextTokenCount    |
+| Cohere    | Command, Command Light     | Estimation             |
+| AI21      | Jurassic-2                 | tokens array length    |
 
 ## Events
 
@@ -64,12 +66,12 @@ const response = await client.send(new InvokeModelCommand({
 
 ## Stop Reason Mapping
 
-| Anthropic | OTel |
-|-----------|------|
-| `end_turn` | `stop` |
-| `stop_sequence` | `stop` |
-| `max_tokens` | `length` |
-| `tool_use` | `tool_calls` |
+| Anthropic       | OTel         |
+| --------------- | ------------ |
+| `end_turn`      | `stop`       |
+| `stop_sequence` | `stop`       |
+| `max_tokens`    | `length`     |
+| `tool_use`      | `tool_calls` |
 
 ## Cost Tracking
 

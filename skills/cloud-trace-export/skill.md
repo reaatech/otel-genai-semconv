@@ -30,6 +30,7 @@ const exporter = new CloudTraceExporter({
 ## Cloud Trace Format
 
 Span attributes are validated — only `string | number | boolean` values pass through. Three convenience attributes are flattened:
+
 - `gen_ai/input_tokens` (from `gen_ai.usage.input_tokens`)
 - `gen_ai/output_tokens` (from `gen_ai.usage.output_tokens`)
 - `gen_ai/model` (from `gen_ai.request.model`)
