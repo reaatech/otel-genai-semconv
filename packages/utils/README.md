@@ -29,23 +29,23 @@ pnpm add @reaatech/otel-genai-semconv-utils
 ## Quick Start
 
 ```typescript
-import { CostCalculator, TokenCounter, PIIRedactor } from "@reaatech/otel-genai-semconv-utils";
+import { CostCalculator, TokenCounter, PIIRedactor } from '@reaatech/otel-genai-semconv-utils';
 
 const calculator = new CostCalculator();
 const cost = calculator.calculate({
-  provider: "openai",
-  model: "gpt-4",
+  provider: 'openai',
+  model: 'gpt-4',
   inputTokens: 1000,
   outputTokens: 500,
 });
 // { total: 0.045, input: 0.03, output: 0.015, currency: "USD" }
 
 const counter = new TokenCounter();
-const tokens = counter.countTokens("Hello, world!");
+const tokens = counter.countTokens('Hello, world!');
 // ~4 (estimated at 4 chars/token)
 
 const redactor = new PIIRedactor();
-const safe = redactor.redact("Contact user@example.com or 555-1234");
+const safe = redactor.redact('Contact user@example.com or 555-1234');
 // "Contact [REDACTED_EMAIL] or [REDACTED_PHONE]"
 ```
 
@@ -61,26 +61,26 @@ new CostCalculator(options?: { customPricing?: Record<string, PricingInfo> })
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `calculate(params)` | Compute cost from provider, model, input/output token counts |
-| `calculateFromUsage(params)` | Compute cost from a `TokenUsage` object |
-| `getPricing(provider, model)` | Look up pricing for a specific model (checks custom first, then defaults) |
-| `setCustomPricing(model, pricing)` | Override pricing for a single model |
-| `setCustomPricingBatch(pricing)` | Override pricing for multiple models |
-| `getAllPricing()` | Returns all pricing data (including custom overrides) |
-| `clearCache()` | Invalidate the cost calculation cache |
-| `getCacheSize()` | Number of cached cost calculations |
+| Method                             | Description                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| `calculate(params)`                | Compute cost from provider, model, input/output token counts              |
+| `calculateFromUsage(params)`       | Compute cost from a `TokenUsage` object                                   |
+| `getPricing(provider, model)`      | Look up pricing for a specific model (checks custom first, then defaults) |
+| `setCustomPricing(model, pricing)` | Override pricing for a single model                                       |
+| `setCustomPricingBatch(pricing)`   | Override pricing for multiple models                                      |
+| `getAllPricing()`                  | Returns all pricing data (including custom overrides)                     |
+| `clearCache()`                     | Invalidate the cost calculation cache                                     |
+| `getCacheSize()`                   | Number of cached cost calculations                                        |
 
 #### `CostCalculationParams`
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `provider` | `ProviderType` | Provider: `openai`, `anthropic`, `vertexai`, `bedrock` |
-| `model` | `string` | Model name/ID |
-| `inputTokens` | `number` | Input/prompt token count |
-| `outputTokens` | `number` | Output/completion token count |
-| `currency` | `string` | Currency code (default: `"USD"`) |
+| Property       | Type           | Description                                            |
+| -------------- | -------------- | ------------------------------------------------------ |
+| `provider`     | `ProviderType` | Provider: `openai`, `anthropic`, `vertexai`, `bedrock` |
+| `model`        | `string`       | Model name/ID                                          |
+| `inputTokens`  | `number`       | Input/prompt token count                               |
+| `outputTokens` | `number`       | Output/completion token count                          |
+| `currency`     | `string`       | Currency code (default: `"USD"`)                       |
 
 ### `TokenCounter` (class)
 
@@ -98,14 +98,14 @@ new TokenCounter(options?: {
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `countTokens(text)` | Count tokens in a text string |
-| `countMessageTokens(message)` | Count tokens for a single message (role + content) |
-| `countConversationTokens(messages)` | Count tokens for an entire conversation |
-| `setCustomCounter(counter)` | Replace the token counting implementation |
-| `clearCache()` | Invalidate the token count cache |
-| `getCacheSize()` | Number of cached token counts |
+| Method                              | Description                                        |
+| ----------------------------------- | -------------------------------------------------- |
+| `countTokens(text)`                 | Count tokens in a text string                      |
+| `countMessageTokens(message)`       | Count tokens for a single message (role + content) |
+| `countConversationTokens(messages)` | Count tokens for an entire conversation            |
+| `setCustomCounter(counter)`         | Replace the token counting implementation          |
+| `clearCache()`                      | Invalidate the token count cache                   |
+| `getCacheSize()`                    | Number of cached token counts                      |
 
 #### `ITokenCounter` (interface)
 
@@ -133,36 +133,36 @@ new PIIRedactor(options?: PIIRedactionOptions)
 
 #### `PIIRedactionOptions`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `enabled` | `boolean` | `true` | Enable/disable redaction |
-| `redactMessageContent` | `boolean` | `false` | Whether to redact message content |
-| `hashInsteadOfRedact` | `boolean` | `false` | Hash values instead of replacing with `[REDACTED_*]` |
-| `customPatterns` | `PIIPattern[]` | — | Additional regex patterns to detect |
-| `excludePatterns` | `string[]` | — | Pattern descriptions to skip |
+| Property               | Type           | Default | Description                                          |
+| ---------------------- | -------------- | ------- | ---------------------------------------------------- |
+| `enabled`              | `boolean`      | `true`  | Enable/disable redaction                             |
+| `redactMessageContent` | `boolean`      | `false` | Whether to redact message content                    |
+| `hashInsteadOfRedact`  | `boolean`      | `false` | Hash values instead of replacing with `[REDACTED_*]` |
+| `customPatterns`       | `PIIPattern[]` | —       | Additional regex patterns to detect                  |
+| `excludePatterns`      | `string[]`     | —       | Pattern descriptions to skip                         |
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `redact(text)` | Redact PII from a string |
-| `redactObject(obj)` | Deep redact PII from an object |
-| `containsPII(text)` | Check if text contains any PII |
-| `detectPIITypes(text)` | List which PII types were detected |
-| `addPattern(pattern)` | Add a custom detection pattern |
-| `removePattern(description)` | Remove a pattern by description |
+| Method                        | Description                               |
+| ----------------------------- | ----------------------------------------- |
+| `redact(text)`                | Redact PII from a string                  |
+| `redactObject(obj)`           | Deep redact PII from an object            |
+| `containsPII(text)`           | Check if text contains any PII            |
+| `detectPIITypes(text)`        | List which PII types were detected        |
+| `addPattern(pattern)`         | Add a custom detection pattern            |
+| `removePattern(description)`  | Remove a pattern by description           |
 | `excludePattern(description)` | Exclude a pattern (skip during redaction) |
-| `includePattern(description)` | Re-include a previously excluded pattern |
+| `includePattern(description)` | Re-include a previously excluded pattern  |
 
 #### Default PII Patterns
 
-| Pattern | Replacement | Description |
-|---------|-------------|-------------|
-| Email addresses | `[REDACTED_EMAIL]` | `user@example.com` |
-| SSN | `[REDACTED_SSN]` | `123-45-6789` |
-| Credit cards | `[REDACTED_CC]` | 13–19 digit numbers |
-| Phone numbers | `[REDACTED_PHONE]` | 10+ digit sequences |
-| IP addresses | `[REDACTED_IP]` | IPv4 addresses |
+| Pattern         | Replacement        | Description         |
+| --------------- | ------------------ | ------------------- |
+| Email addresses | `[REDACTED_EMAIL]` | `user@example.com`  |
+| SSN             | `[REDACTED_SSN]`   | `123-45-6789`       |
+| Credit cards    | `[REDACTED_CC]`    | 13–19 digit numbers |
+| Phone numbers   | `[REDACTED_PHONE]` | 10+ digit sequences |
+| IP addresses    | `[REDACTED_IP]`    | IPv4 addresses      |
 
 ## Usage Patterns
 
@@ -171,8 +171,8 @@ new PIIRedactor(options?: PIIRedactionOptions)
 ```typescript
 const calculator = new CostCalculator({
   customPricing: {
-    "gpt-4": { input: 0.03, output: 0.06 },
-    "my-custom-model": { input: 0.001, output: 0.002, provider: "openai" },
+    'gpt-4': { input: 0.03, output: 0.06 },
+    'my-custom-model': { input: 0.001, output: 0.002, provider: 'openai' },
   },
 });
 ```
@@ -180,20 +180,20 @@ const calculator = new CostCalculator({
 ### Provider-Specific Token Counters
 
 ```typescript
-import { OpenAITokenCounter } from "@reaatech/otel-genai-semconv-openai";
-import { TokenCounter } from "@reaatech/otel-genai-semconv-utils";
+import { OpenAITokenCounter } from '@reaatech/otel-genai-semconv-openai';
+import { TokenCounter } from '@reaatech/otel-genai-semconv-utils';
 
 const counter = new TokenCounter({
   customCounter: new OpenAITokenCounter(),
 });
-const tokens = counter.countTokens("Hello, world!");
+const tokens = counter.countTokens('Hello, world!');
 ```
 
 ### Selective PII Redaction
 
 ```typescript
-const redactor = new PIIRedactor({ excludePatterns: ["Email addresses"] });
-redactor.redact("user@example.com called 555-1234");
+const redactor = new PIIRedactor({ excludePatterns: ['Email addresses'] });
+redactor.redact('user@example.com called 555-1234');
 // "user@example.com called [REDACTED_PHONE]"
 ```
 

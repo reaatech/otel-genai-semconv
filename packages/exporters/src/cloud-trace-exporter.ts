@@ -1,5 +1,4 @@
-import type { SpanExporter } from '@opentelemetry/sdk-trace-base';
-import type { ReadableSpan } from '@opentelemetry/sdk-trace-base';
+import type { ReadableSpan, SpanExporter } from '@opentelemetry/sdk-trace-base';
 
 const ExportResultCode = { SUCCESS: 0, FAILED: 1 } as const;
 

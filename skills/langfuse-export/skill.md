@@ -27,6 +27,7 @@ const exporter = new LangfuseExporter({
 ## Langfuse Format
 
 Each span is converted to:
+
 ```
 {
   traceId: string,

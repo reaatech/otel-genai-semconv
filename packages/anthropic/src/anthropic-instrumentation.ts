@@ -1,10 +1,13 @@
 import type { Anthropic } from '@anthropic-ai/sdk';
-import type { Message, MessageCreateParams } from '@anthropic-ai/sdk/resources/messages';
-import type { MessageStreamEvent } from '@anthropic-ai/sdk/resources/messages';
+import type {
+  Message,
+  MessageCreateParams,
+  MessageStreamEvent,
+} from '@anthropic-ai/sdk/resources/messages';
 import { Stream } from '@anthropic-ai/sdk/streaming';
 import { type AttributeValue, type Span, SpanStatusCode, trace } from '@opentelemetry/api';
-import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import type { PricingInfo } from '@reaatech/otel-genai-semconv-core';
+import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import { CostCalculator } from '@reaatech/otel-genai-semconv-utils';
 import { mapAnthropicRequest, mapAnthropicResponse } from './attribute-mapper.js';
 

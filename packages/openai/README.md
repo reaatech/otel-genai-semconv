@@ -30,16 +30,16 @@ pnpm add @reaatech/otel-genai-semconv-openai
 ## Quick Start
 
 ```typescript
-import { OpenAIInstrumentation } from "@reaatech/otel-genai-semconv-openai";
-import OpenAI from "openai";
+import { OpenAIInstrumentation } from '@reaatech/otel-genai-semconv-openai';
+import OpenAI from 'openai';
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 new OpenAIInstrumentation({ trackCosts: true }).instrument(client);
 
 const response = await client.chat.completions.create({
-  model: "gpt-4",
-  messages: [{ role: "user", content: "What is OpenTelemetry?" }],
+  model: 'gpt-4',
+  messages: [{ role: 'user', content: 'What is OpenTelemetry?' }],
   temperature: 0.7,
   max_tokens: 500,
 });
@@ -50,56 +50,56 @@ const response = await client.chat.completions.create({
 
 ### Request Attributes
 
-| Attribute | Source | Description |
-|-----------|--------|-------------|
-| `gen_ai.request.model` | `request.model` | Requested model name |
-| `gen_ai.request.temperature` | `request.temperature` | Sampling temperature |
-| `gen_ai.request.top_p` | `request.top_p` | Top-p sampling |
-| `gen_ai.request.max_tokens` | `request.max_tokens` | Max tokens limit |
-| `gen_ai.request.streaming` | `request.stream` | Streaming flag |
-| `gen_ai.request.frequency_penalty` | `request.frequency_penalty` | Frequency penalty |
-| `gen_ai.request.presence_penalty` | `request.presence_penalty` | Presence penalty |
-| `gen_ai.request.stop_sequences` | `request.stop` | Stop sequences (if array) |
-| `gen_ai.request.tool_names` | `request.tools` | Tool/function names |
-| `gen_ai.request.seed` | `request.seed` | Reproducibility seed |
-| `gen_ai.request.candidates_per_prompt` | `request.n` | Number of choices |
-| `gen_ai.provider.name` | hardcoded | `"openai"` |
+| Attribute                              | Source                      | Description               |
+| -------------------------------------- | --------------------------- | ------------------------- |
+| `gen_ai.request.model`                 | `request.model`             | Requested model name      |
+| `gen_ai.request.temperature`           | `request.temperature`       | Sampling temperature      |
+| `gen_ai.request.top_p`                 | `request.top_p`             | Top-p sampling            |
+| `gen_ai.request.max_tokens`            | `request.max_tokens`        | Max tokens limit          |
+| `gen_ai.request.streaming`             | `request.stream`            | Streaming flag            |
+| `gen_ai.request.frequency_penalty`     | `request.frequency_penalty` | Frequency penalty         |
+| `gen_ai.request.presence_penalty`      | `request.presence_penalty`  | Presence penalty          |
+| `gen_ai.request.stop_sequences`        | `request.stop`              | Stop sequences (if array) |
+| `gen_ai.request.tool_names`            | `request.tools`             | Tool/function names       |
+| `gen_ai.request.seed`                  | `request.seed`              | Reproducibility seed      |
+| `gen_ai.request.candidates_per_prompt` | `request.n`                 | Number of choices         |
+| `gen_ai.provider.name`                 | hardcoded                   | `"openai"`                |
 
 ### Response Attributes
 
-| Attribute | Source | Description |
-|-----------|--------|-------------|
-| `gen_ai.response.model` | `response.model` | Actual model used |
-| `gen_ai.response.id` | `response.id` | Response identifier |
+| Attribute                        | Source                             | Description               |
+| -------------------------------- | ---------------------------------- | ------------------------- |
+| `gen_ai.response.model`          | `response.model`                   | Actual model used         |
+| `gen_ai.response.id`             | `response.id`                      | Response identifier       |
 | `gen_ai.response.finish_reasons` | `response.choices[].finish_reason` | Per-choice finish reasons |
-| `gen_ai.usage.input_tokens` | `response.usage.prompt_tokens` | Input token count |
-| `gen_ai.usage.output_tokens` | `response.usage.completion_tokens` | Output token count |
+| `gen_ai.usage.input_tokens`      | `response.usage.prompt_tokens`     | Input token count         |
+| `gen_ai.usage.output_tokens`     | `response.usage.completion_tokens` | Output token count        |
 
 ### Streaming Attributes
 
-| Attribute | Description |
-|-----------|-------------|
-| `gen_ai.streaming.time_to_first_token_ms` | Latency to first chunk |
-| `gen_ai.streaming.total_duration_ms` | Total streaming duration |
-| `gen_ai.streaming.chunk_count` | Number of chunks received |
+| Attribute                                 | Description               |
+| ----------------------------------------- | ------------------------- |
+| `gen_ai.streaming.time_to_first_token_ms` | Latency to first chunk    |
+| `gen_ai.streaming.total_duration_ms`      | Total streaming duration  |
+| `gen_ai.streaming.chunk_count`            | Number of chunks received |
 
 ### Cost Attributes (when `trackCosts: true`)
 
-| Attribute | Description |
-|-----------|-------------|
-| `llm.cost.total` | Total cost in USD |
-| `llm.cost.input` | Input token cost |
-| `llm.cost.output` | Output token cost |
+| Attribute           | Description                    |
+| ------------------- | ------------------------------ |
+| `llm.cost.total`    | Total cost in USD              |
+| `llm.cost.input`    | Input token cost               |
+| `llm.cost.output`   | Output token cost              |
 | `llm.cost.currency` | Currency code (always `"USD"`) |
 
 ### Span Events
 
-| Event | When |
-|-------|------|
-| `gen_ai.system.message` | System messages in the request |
-| `gen_ai.user.message` | User messages in the request |
-| `gen_ai.assistant.message` | Assistant messages in the request or response |
-| `gen_ai.choice` | Each choice in the response (with index, finish_reason, message) |
+| Event                      | When                                                             |
+| -------------------------- | ---------------------------------------------------------------- |
+| `gen_ai.system.message`    | System messages in the request                                   |
+| `gen_ai.user.message`      | User messages in the request                                     |
+| `gen_ai.assistant.message` | Assistant messages in the request or response                    |
+| `gen_ai.choice`            | Each choice in the response (with index, finish_reason, message) |
 
 ## API Reference
 
@@ -120,10 +120,10 @@ new OpenAIInstrumentation({
 
 #### Methods
 
-| Method | Description |
-|--------|-------------|
-| `instrument(client)` | Wrap `client.chat.completions.create()` with instrumentation |
-| `uninstrument(client)` | Restore the original `create()` method |
+| Method                 | Description                                                  |
+| ---------------------- | ------------------------------------------------------------ |
+| `instrument(client)`   | Wrap `client.chat.completions.create()` with instrumentation |
+| `uninstrument(client)` | Restore the original `create()` method                       |
 
 ### `OpenAITokenCounter` (class)
 
@@ -131,26 +131,30 @@ Accurate token counting using tiktoken with per-model encoding selection:
 
 ```typescript
 const counter = new OpenAITokenCounter();
-counter.countTokens("Hello, world!", "gpt-4");           // count for a specific model
-counter.countMessagesTokens(messages, "gpt-4");           // count for a conversation
-counter.clearCache();                                     // clear token cache
-counter.free();                                           // free tiktoken encodings (call when done)
+counter.countTokens('Hello, world!', 'gpt-4'); // count for a specific model
+counter.countMessagesTokens(messages, 'gpt-4'); // count for a conversation
+counter.clearCache(); // clear token cache
+counter.free(); // free tiktoken encodings (call when done)
 ```
 
 #### Encoding Selection
 
-| Model Family | Encoding |
-|-------------|----------|
-| `gpt-4*`, `o1*` | `o200k_base` |
-| `gpt-3.5*` | `cl100k_base` |
-| Other | `cl100k_base` (fallback) |
+| Model Family    | Encoding                 |
+| --------------- | ------------------------ |
+| `gpt-4*`, `o1*` | `o200k_base`             |
+| `gpt-3.5*`      | `cl100k_base`            |
+| Other           | `cl100k_base` (fallback) |
 
 ### Attribute Mappers
 
 Standalone functions for mapping provider data without the full instrumentation class:
 
 ```typescript
-import { mapOpenAIRequest, mapOpenAIResponse, mapOpenAIError } from "@reaatech/otel-genai-semconv-openai";
+import {
+  mapOpenAIRequest,
+  mapOpenAIResponse,
+  mapOpenAIError,
+} from '@reaatech/otel-genai-semconv-openai';
 
 const requestAttrs = mapOpenAIRequest(chatCompletionParams);
 const responseAttrs = mapOpenAIResponse(chatCompletionObject);
@@ -165,8 +169,8 @@ const errorAttrs = mapOpenAIError(apiError);
 new OpenAIInstrumentation({
   trackCosts: true,
   pricing: {
-    "gpt-4": { input: 0.03, output: 0.06 },
-    "gpt-4o-mini": { input: 0.00015, output: 0.0006 },
+    'gpt-4': { input: 0.03, output: 0.06 },
+    'gpt-4o-mini': { input: 0.00015, output: 0.0006 },
   },
 }).instrument(client);
 ```
@@ -176,12 +180,12 @@ new OpenAIInstrumentation({
 ```typescript
 new OpenAIInstrumentation({
   onStart: (span, request) => {
-    span.setAttribute("user.id", request.user);
-    span.setAttribute("feature.flag", getFeatureFlag());
+    span.setAttribute('user.id', request.user);
+    span.setAttribute('feature.flag', getFeatureFlag());
   },
   onEnd: (span, response) => {
-    span.setAttribute("response.quality_score", calculateQuality(response));
-    span.setAttribute("response.latency_ms", Date.now() - startTime);
+    span.setAttribute('response.quality_score', calculateQuality(response));
+    span.setAttribute('response.latency_ms', Date.now() - startTime);
   },
 }).instrument(client);
 ```
@@ -190,14 +194,14 @@ new OpenAIInstrumentation({
 
 The instrumentation classifies errors into the following types:
 
-| Condition | Error Type |
-|-----------|-----------|
-| `rate limit` / 429 | `rate_limit_error` |
-| `authentication` / 401 | `authentication_error` |
-| `invalid` / 400 | `invalid_request_error` |
-| `not found` / 404 | `not_found_error` |
-| `server` / 500 | `server_error` |
-| Other | `unknown_error` |
+| Condition              | Error Type              |
+| ---------------------- | ----------------------- |
+| `rate limit` / 429     | `rate_limit_error`      |
+| `authentication` / 401 | `authentication_error`  |
+| `invalid` / 400        | `invalid_request_error` |
+| `not found` / 404      | `not_found_error`       |
+| `server` / 500         | `server_error`          |
+| Other                  | `unknown_error`         |
 
 ## Usage Patterns
 
@@ -205,13 +209,13 @@ The instrumentation classifies errors into the following types:
 
 ```typescript
 const stream = await client.chat.completions.create({
-  model: "gpt-4",
-  messages: [{ role: "user", content: "Tell me a story" }],
+  model: 'gpt-4',
+  messages: [{ role: 'user', content: 'Tell me a story' }],
   stream: true,
 });
 
 for await (const chunk of stream) {
-  process.stdout.write(chunk.choices[0]?.delta?.content || "");
+  process.stdout.write(chunk.choices[0]?.delta?.content || '');
 }
 // Span auto-finalizes with TTFT, duration, and chunk count when the stream ends
 ```
@@ -221,8 +225,8 @@ for await (const chunk of stream) {
 ```typescript
 const instrumentation = new OpenAIInstrumentation({ trackCosts: true });
 
-const client1 = new OpenAI({ apiKey: "...", baseURL: "..." });
-const client2 = new OpenAI({ apiKey: "...", baseURL: "..." });
+const client1 = new OpenAI({ apiKey: '...', baseURL: '...' });
+const client2 = new OpenAI({ apiKey: '...', baseURL: '...' });
 
 instrumentation.instrument(client1);
 instrumentation.instrument(client2);

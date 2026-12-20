@@ -117,7 +117,7 @@ metrics:
         - output_tokens
         - avg(score_value) as quality_score
       from: observations o
-      left join scores s on o.trace_id = s.trace_id
+      join: left join scores s on o.trace_id = s.trace_id
       where:
         - o.type = 'GENERATION'
         - o.start_time >= now() - interval '24 hours'

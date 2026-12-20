@@ -10,7 +10,9 @@
     "directory": "packages/bedrock"
   },
   "homepage": "https://github.com/reaatech/otel-genai-semconv/tree/main/packages/bedrock#readme",
-  "bugs": { "url": "https://github.com/reaatech/otel-genai-semconv/issues" },
+  "bugs": {
+    "url": "https://github.com/reaatech/otel-genai-semconv/issues"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -22,8 +24,12 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
-  "publishConfig": { "access": "public" },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "test": "vitest run",
@@ -31,7 +37,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/api": "^1.10.0",
     "@reaatech/otel-genai-semconv-core": "workspace:*",
     "@reaatech/otel-genai-semconv-instrumentation": "workspace:*",
     "@reaatech/otel-genai-semconv-utils": "workspace:*"
@@ -45,9 +51,14 @@
     }
   },
   "devDependencies": {
-    "@aws-sdk/client-bedrock-runtime": "^3.500.0",
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3",
-    "vitest": "^3.1.1"
+    "@aws-sdk/client-bedrock-runtime": "^3.1194.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

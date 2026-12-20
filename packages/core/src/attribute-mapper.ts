@@ -4,8 +4,7 @@ import {
   GEN_AI_ATTRIBUTES,
   STREAMING_ATTRIBUTES,
 } from './constants.js';
-import type { LLMRequest, LLMResponse, TokenUsage } from './domain.js';
-import type { ProviderType } from './domain.js';
+import type { LLMRequest, LLMResponse, ProviderType, TokenUsage } from './domain.js';
 
 export interface ProviderResponse {
   provider: ProviderType;

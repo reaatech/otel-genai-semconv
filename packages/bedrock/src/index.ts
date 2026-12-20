@@ -1,4 +1,4 @@
-export { BedrockInstrumentation } from './bedrock-instrumentation.js';
+export { mapBedrockError, mapBedrockRequest, mapBedrockResponse } from './attribute-mapper.js';
 export type { BedrockInstrumentationConfig } from './bedrock-instrumentation.js';
-export { mapBedrockRequest, mapBedrockResponse, mapBedrockError } from './attribute-mapper.js';
+export { BedrockInstrumentation } from './bedrock-instrumentation.js';
 export { BedrockTokenCounter } from './token-counter.js';

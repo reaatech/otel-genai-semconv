@@ -49,7 +49,8 @@ async function main() {
     max_tokens: 200,
     messages: [{ role: 'user', content: prompt }],
   });
-  console.log(anthropicResponse.content[0]?.text);
+  const firstContent = anthropicResponse.content[0];
+  console.log(firstContent?.type === 'text' ? firstContent.text : firstContent?.type);
   console.log('Tokens:', anthropicResponse.usage);
 }
 

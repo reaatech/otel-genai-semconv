@@ -1,4 +1,4 @@
-import { type Tiktoken, type TiktokenModel, encoding_for_model, get_encoding } from 'tiktoken';
+import { encoding_for_model, get_encoding, type Tiktoken, type TiktokenModel } from 'tiktoken';
 
 export class OpenAITokenCounter {
   private readonly cache: Map<string, number>;

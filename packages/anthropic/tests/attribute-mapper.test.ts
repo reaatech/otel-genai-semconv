@@ -20,10 +20,24 @@ describe('Anthropic Attribute Mappers', () => {
       model: 'claude-3-opus-20240229',
       type: 'message',
       role: 'assistant',
-      content: [{ type: 'text', text: 'Hello!' }],
+      container: null,
+      diagnostics: null,
+      content: [{ type: 'text', text: 'Hello!', citations: null }],
       stop_reason: 'end_turn',
       stop_sequence: null,
-      usage: { input_tokens: 10, output_tokens: 20 },
+      stop_details: null,
+      usage: {
+        cache_creation: null,
+        cache_creation_input_tokens: null,
+        cache_read_input_tokens: null,
+        inference_geo: null,
+        input_tokens: 10,
+        output_tokens: 20,
+        output_tokens_details: null,
+        server_tool_use: null,
+        service_tier: null,
+        speed: null,
+      },
     });
 
     expect(attrs['gen_ai.response.id']).toBe('msg_123');

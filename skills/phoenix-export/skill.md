@@ -28,6 +28,7 @@ const exporter = new PhoenixExporter({
 ## Phoenix Format
 
 Each span is converted to:
+
 ```
 {
   trace_id: string,

@@ -29,15 +29,15 @@ pnpm add @reaatech/otel-genai-semconv-core
 ## Quick Start
 
 ```typescript
-import { SpanBuilder, GEN_AI_ATTRIBUTES, type LLMRequest } from "@reaatech/otel-genai-semconv-core";
+import { SpanBuilder, GEN_AI_ATTRIBUTES, type LLMRequest } from '@reaatech/otel-genai-semconv-core';
 
-const builder = new SpanBuilder({ provider: "openai" });
+const builder = new SpanBuilder({ provider: 'openai' });
 
 const request: LLMRequest = {
-  model: "gpt-4",
+  model: 'gpt-4',
   temperature: 0.7,
   maxTokens: 500,
-  messages: [{ role: "user", content: "What is OpenTelemetry?" }],
+  messages: [{ role: 'user', content: 'What is OpenTelemetry?' }],
 };
 
 const span = builder.startSpan(request);
@@ -50,55 +50,55 @@ const span = builder.startSpan(request);
 
 Every OTel GenAI attribute name defined as a `const` object with dot-delimited string values:
 
-| Export | Description |
-|--------|-------------|
-| `GEN_AI_ATTRIBUTES` | All request/response/usage attribute names (`gen_ai.request.model`, etc.) |
-| `COST_ATTRIBUTES` | Cost tracking attribute names (`llm.cost.total`, etc.) |
+| Export                 | Description                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| `GEN_AI_ATTRIBUTES`    | All request/response/usage attribute names (`gen_ai.request.model`, etc.)          |
+| `COST_ATTRIBUTES`      | Cost tracking attribute names (`llm.cost.total`, etc.)                             |
 | `STREAMING_ATTRIBUTES` | Streaming metric attribute names (`gen_ai.streaming.time_to_first_token_ms`, etc.) |
-| `GEN_AI_EVENTS` | Event names (`gen_ai.choice`, `gen_ai.user.message`, etc.) |
-| `EVENT_ATTRIBUTES` | Event attribute keys (`index`, `finish_reason`, `content`, `role`) |
+| `GEN_AI_EVENTS`        | Event names (`gen_ai.choice`, `gen_ai.user.message`, etc.)                         |
+| `EVENT_ATTRIBUTES`     | Event attribute keys (`index`, `finish_reason`, `content`, `role`)                 |
 
 ### Classification Constants
 
-| Export | Description |
-|--------|-------------|
-| `FINISH_REASONS` | Standardized finish reasons: `stop`, `max_tokens`, `content_filter`, `tool_calls`, `length`, `error` |
-| `ERROR_TYPES` | Error type classifications: `rate_limit`, `authentication`, `timeout`, `server_error`, etc. |
-| `OPERATIONS` | Operation names: `chat`, `text_completion`, `embeddings`, `image_generation` |
-| `SPAN_NAMES` | Span names per operation: `gen_ai.chat.completion`, `gen_ai.embedding`, etc. |
-| `PROVIDER_SYSTEMS` | Provider system identifiers: `openai`, `anthropic`, `gcp.vertex_ai`, `aws.bedrock` |
+| Export             | Description                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| `FINISH_REASONS`   | Standardized finish reasons: `stop`, `max_tokens`, `content_filter`, `tool_calls`, `length`, `error` |
+| `ERROR_TYPES`      | Error type classifications: `rate_limit`, `authentication`, `timeout`, `server_error`, etc.          |
+| `OPERATIONS`       | Operation names: `chat`, `text_completion`, `embeddings`, `image_generation`                         |
+| `SPAN_NAMES`       | Span names per operation: `gen_ai.chat.completion`, `gen_ai.embedding`, etc.                         |
+| `PROVIDER_SYSTEMS` | Provider system identifiers: `openai`, `anthropic`, `gcp.vertex_ai`, `aws.bedrock`                   |
 
 ### Metric Constants
 
-| Export | Description |
-|--------|-------------|
-| `METRIC_NAMES` | Metric names: `genai.requests.total`, `genai.request.duration_ms`, etc. |
-| `METRIC_ATTRIBUTES` | Metric label keys: `provider`, `model`, `status`, `error_type` |
-| `STATUS_VALUES` | Status values: `ok`, `error` |
+| Export              | Description                                                             |
+| ------------------- | ----------------------------------------------------------------------- |
+| `METRIC_NAMES`      | Metric names: `genai.requests.total`, `genai.request.duration_ms`, etc. |
+| `METRIC_ATTRIBUTES` | Metric label keys: `provider`, `model`, `status`, `error_type`          |
+| `STATUS_VALUES`     | Status values: `ok`, `error`                                            |
 
 ### Domain Types
 
 All types are exported with matching Zod schemas for runtime validation:
 
-| Type | Schema | Description |
-|------|--------|-------------|
-| `LLMRequest` | `LLMRequestSchema` | Normalized request: model, messages, temperature, maxTokens, tools |
-| `LLMResponse` | `LLMResponseSchema` | Normalized response: id, model, choices, usage, finishReasons |
-| `Message` | `MessageSchema` | Conversation message: role, content, toolCalls |
-| `TokenUsage` | `TokenUsageSchema` | Token counts: inputTokens, outputTokens, cachedInputTokens |
-| `CostData` | `CostDataSchema` | Cost breakdown: total, input, output, currency |
-| `Tool` | `ToolSchema` | Function definition for tool calling |
-| `InstrumentationConfig` | `InstrumentationConfigSchema` | Configuration: captureHeaders, trackCosts, pricing, hooks |
-| `StreamingEvent` | `StreamingEventSchema` | Streaming event: chunk, complete, error |
+| Type                    | Schema                        | Description                                                        |
+| ----------------------- | ----------------------------- | ------------------------------------------------------------------ |
+| `LLMRequest`            | `LLMRequestSchema`            | Normalized request: model, messages, temperature, maxTokens, tools |
+| `LLMResponse`           | `LLMResponseSchema`           | Normalized response: id, model, choices, usage, finishReasons      |
+| `Message`               | `MessageSchema`               | Conversation message: role, content, toolCalls                     |
+| `TokenUsage`            | `TokenUsageSchema`            | Token counts: inputTokens, outputTokens, cachedInputTokens         |
+| `CostData`              | `CostDataSchema`              | Cost breakdown: total, input, output, currency                     |
+| `Tool`                  | `ToolSchema`                  | Function definition for tool calling                               |
+| `InstrumentationConfig` | `InstrumentationConfigSchema` | Configuration: captureHeaders, trackCosts, pricing, hooks          |
+| `StreamingEvent`        | `StreamingEventSchema`        | Streaming event: chunk, complete, error                            |
 
 Additional types: `ProviderType`, `ModelInfo`, `PricingInfo`, `ContentBlock`, `ToolChoice`, `ToolCall`, `ResponseFormat`, `Choice`, `SpanContext`, `GenAISpanAttributes`.
 
 ### Attribute Mapper
 
 ```typescript
-import { AttributeMapper, createAttributeMapper } from "@reaatech/otel-genai-semconv-core";
+import { AttributeMapper, createAttributeMapper } from '@reaatech/otel-genai-semconv-core';
 
-const mapper = createAttributeMapper("openai");
+const mapper = createAttributeMapper('openai');
 
 // Map a normalized request to OTel attributes
 const requestAttrs = mapper.mapRequestAttributes(request);
@@ -109,34 +109,35 @@ const responseAttrs = mapper.mapResponseAttributes(response);
 // → { "gen_ai.response.model": "gpt-4-0613", "gen_ai.response.finish_reasons": ["stop"] }
 
 // Map finish reasons across providers
-const reason = mapper.mapFinishReason("end_turn");       // → "stop" (Anthropic → OTel)
-const reason2 = mapper.mapFinishReason("safety");         // → "content_filter" (Vertex → OTel)
+const reason = mapper.mapFinishReason('end_turn'); // → "stop" (Anthropic → OTel)
+const reason2 = mapper.mapFinishReason('safety'); // → "content_filter" (Vertex → OTel)
 ```
 
 ### Span Builder
 
 ```typescript
-import { SpanBuilder } from "@reaatech/otel-genai-semconv-core";
+import { SpanBuilder } from '@reaatech/otel-genai-semconv-core';
 
 const builder = new SpanBuilder({
-  provider: "openai",
+  provider: 'openai',
   addMessageEvents: true,
   addChoiceEvents: true,
 });
 
-const span = builder.startSpan(request, "gpt-4 chat");
+const span = builder.startSpan(request, 'gpt-4 chat');
 
 // After receiving a response:
-builder.addResponse(response);          // sets response + usage attributes, adds choice events
-builder.addCostAttributes(costData);    // sets llm.cost.* attributes
-builder.addStreamingAttributes({        // sets gen_ai.streaming.* attributes
+builder.addResponse(response); // sets response + usage attributes, adds choice events
+builder.addCostAttributes(costData); // sets llm.cost.* attributes
+builder.addStreamingAttributes({
+  // sets gen_ai.streaming.* attributes
   timeToFirstTokenMs: 245,
   totalDurationMs: 1200,
   chunkCount: 42,
 });
 
 // On error:
-builder.recordError(new Error("rate limit"));  // sets status + error attributes + exception
+builder.recordError(new Error('rate limit')); // sets status + error attributes + exception
 // On success:
 builder.setOk();
 builder.endSpan();
@@ -147,7 +148,7 @@ builder.endSpan();
 ### Zod Validation at the Boundary
 
 ```typescript
-import { LLMRequestSchema, LLMResponseSchema } from "@reaatech/otel-genai-semconv-core";
+import { LLMRequestSchema, LLMResponseSchema } from '@reaatech/otel-genai-semconv-core';
 
 function handleRequest(raw: unknown): LLMRequest {
   return LLMRequestSchema.parse(raw); // throws ZodError on invalid input
@@ -157,7 +158,7 @@ function handleRequest(raw: unknown): LLMRequest {
 ### Custom Span Names
 
 ```typescript
-const span = builder.startSpan(request, "my-custom-operation");
+const span = builder.startSpan(request, 'my-custom-operation');
 // Overrides the default span name derived from the model
 ```
 

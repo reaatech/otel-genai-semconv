@@ -5,22 +5,26 @@ This example demonstrates how to instrument OpenAI SDK calls with `otel-genai-se
 ## Setup
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Set environment variables:
+
    ```bash
    export OPENAI_API_KEY=your-api-key
    export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces
    ```
 
 3. Start the OTel collector and Jaeger (from repo root):
+
    ```bash
    docker-compose up -d otel-collector jaeger
    ```
 
 4. Run the example:
+
    ```bash
    npm start
    ```

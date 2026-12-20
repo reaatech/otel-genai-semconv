@@ -5,11 +5,13 @@ This example demonstrates how to instrument multiple LLM providers with consiste
 ## Setup
 
 1. Install dependencies:
+
    ```bash
    npm install
    ```
 
 2. Set environment variables:
+
    ```bash
    export OPENAI_API_KEY=your-openai-api-key
    export ANTHROPIC_API_KEY=your-anthropic-api-key
@@ -17,11 +19,13 @@ This example demonstrates how to instrument multiple LLM providers with consiste
    ```
 
 3. Start the OTel collector and Jaeger (from repo root):
+
    ```bash
    docker-compose up -d otel-collector jaeger
    ```
 
 4. Run the example:
+
    ```bash
    npm start
    ```
@@ -45,6 +49,7 @@ This example demonstrates how to instrument multiple LLM providers with consiste
 ### Consistent Telemetry
 
 Both providers emit the same semantic convention attributes, making it easy to:
+
 - Compare latency across providers
 - Track costs uniformly
 - Build provider-agnostic dashboards
@@ -53,6 +58,7 @@ Both providers emit the same semantic convention attributes, making it easy to:
 ### Cost Comparison
 
 The instrumentation automatically calculates costs for each provider:
+
 - OpenAI: Based on model pricing (GPT-4, GPT-4 Turbo, etc.)
 - Anthropic: Based on model pricing (Claude Opus, Sonnet, Haiku)
 
@@ -72,3 +78,4 @@ new AnthropicInstrumentation({
   captureRequestHeaders: true,
   // Anthropic-specific options
 });
+```

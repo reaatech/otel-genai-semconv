@@ -2,6 +2,11 @@ import type { Message, MessageCreateParams } from '@anthropic-ai/sdk/resources/m
 import { GEN_AI_ATTRIBUTES } from '@reaatech/otel-genai-semconv-core';
 
 export function mapAnthropicRequest(request: MessageCreateParams): Record<string, unknown> {
+  const sampling = request as MessageCreateParams & {
+    temperature?: number;
+    top_p?: number;
+    top_k?: number;
+  };
   const attributes: Record<string, unknown> = {
     [GEN_AI_ATTRIBUTES.REQUEST_MODEL]: request.model,
     [GEN_AI_ATTRIBUTES.PROVIDER_NAME]: 'anthropic',
@@ -11,16 +16,16 @@ export function mapAnthropicRequest(request: MessageCreateParams): Record<string
     attributes[GEN_AI_ATTRIBUTES.REQUEST_MAX_TOKENS] = request.max_tokens;
   }
 
-  if (request.temperature !== undefined) {
-    attributes[GEN_AI_ATTRIBUTES.REQUEST_TEMPERATURE] = request.temperature;
+  if (sampling.temperature !== undefined) {
+    attributes[GEN_AI_ATTRIBUTES.REQUEST_TEMPERATURE] = sampling.temperature;
   }
 
-  if (request.top_p !== undefined) {
-    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOP_P] = request.top_p;
+  if (sampling.top_p !== undefined) {
+    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOP_P] = sampling.top_p;
   }
 
-  if (request.top_k !== undefined) {
-    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOP_K] = request.top_k;
+  if (sampling.top_k !== undefined) {
+    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOP_K] = sampling.top_k;
   }
 
   if (request.stop_sequences && request.stop_sequences.length > 0) {
@@ -31,9 +36,9 @@ export function mapAnthropicRequest(request: MessageCreateParams): Record<string
     attributes[GEN_AI_ATTRIBUTES.REQUEST_STREAMING] = true;
   }
 
-  if ('tools' in request && Array.isArray(request.tools) && request.tools.length > 0) {
-    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOOL_NAMES] = request.tools.map(
-      (t: { name: string }) => t.name,
+  if (request.tools && request.tools.length > 0) {
+    attributes[GEN_AI_ATTRIBUTES.REQUEST_TOOL_NAMES] = request.tools.flatMap((tool) =>
+      'name' in tool && typeof tool.name === 'string' ? [tool.name] : [],
     );
   }
 

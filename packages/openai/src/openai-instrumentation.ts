@@ -1,10 +1,13 @@
 import { type AttributeValue, type Span, SpanStatusCode, trace } from '@opentelemetry/api';
-import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import type { PricingInfo } from '@reaatech/otel-genai-semconv-core';
+import { GEN_AI_EVENTS } from '@reaatech/otel-genai-semconv-core';
 import { CostCalculator } from '@reaatech/otel-genai-semconv-utils';
 import type { OpenAI } from 'openai';
-import type { ChatCompletion, ChatCompletionCreateParams } from 'openai/resources/chat/completions';
-import type { ChatCompletionChunk } from 'openai/resources/chat/completions';
+import type {
+  ChatCompletion,
+  ChatCompletionChunk,
+  ChatCompletionCreateParams,
+} from 'openai/resources/chat/completions';
 import { Stream as OpenAIStream } from 'openai/streaming';
 import { mapOpenAIRequest, mapOpenAIResponse } from './attribute-mapper.js';
 
