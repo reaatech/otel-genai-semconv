@@ -28,4 +28,25 @@ describe('CostCalculator', () => {
 
     expect(cost.total).toBe(0);
   });
+
+  it('should keep custom pricing isolated from object prototypes', () => {
+    const calculator = new CostCalculator();
+    const pricing = { input: 0.001, output: 0.002, provider: '__proto__' as never };
+    calculator.setCustomPricing('constructor', pricing);
+
+    const cost = calculator.calculate({
+      provider: '__proto__' as never,
+      model: 'constructor',
+      inputTokens: 1000,
+      outputTokens: 1000,
+    });
+    expect(cost.input).toBe(0.001);
+    expect(cost.output).toBe(0.002);
+    const custom = calculator.getAllPricing().custom;
+    const providerPricing = Object.entries(custom ?? {}).find(
+      ([provider]) => provider === '__proto__',
+    )?.[1];
+    expect(providerPricing?.constructor).toEqual(pricing);
+    expect(Object.hasOwn({}, 'polluted')).toBe(false);
+  });
 });

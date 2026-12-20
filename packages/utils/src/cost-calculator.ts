@@ -42,7 +42,7 @@ export interface CostCalculationParams {
 
 export class CostCalculator {
   private readonly pricingData: Record<string, Record<string, PricingInfo>>;
-  private readonly customPricing: Record<string, Record<string, PricingInfo>>;
+  private readonly customPricing: Map<string, Map<string, PricingInfo>>;
   private readonly cache: Map<string, CostData>;
 
   constructor(options?: {
@@ -52,7 +52,7 @@ export class CostCalculator {
     this.pricingData = options?.pricingData ?? DEFAULT_PRICING;
     this.customPricing = options?.customPricing
       ? this.groupCustomPricingByProvider(options.customPricing)
-      : {};
+      : new Map();
     this.cache = new Map();
   }
 
@@ -100,20 +100,21 @@ export class CostCalculator {
 
   private groupCustomPricingByProvider(
     flatPricing: Record<string, PricingInfo>,
-  ): Record<string, Record<string, PricingInfo>> {
-    const grouped: Record<string, Record<string, PricingInfo>> = {};
+  ): Map<string, Map<string, PricingInfo>> {
+    const grouped = new Map<string, Map<string, PricingInfo>>();
     for (const [model, pricing] of Object.entries(flatPricing)) {
       const provider = pricing.provider ?? 'unknown';
-      grouped[provider] ??= {};
-      grouped[provider][model] = pricing;
+      const providerPricing = grouped.get(provider) ?? new Map<string, PricingInfo>();
+      providerPricing.set(model, pricing);
+      grouped.set(provider, providerPricing);
     }
     return grouped;
   }
 
   getPricing(provider: ProviderType, model: string): PricingInfo {
-    const providerCustom = this.customPricing[provider];
-    if (providerCustom?.[model]) {
-      return providerCustom[model];
+    const customPricing = this.customPricing.get(provider)?.get(model);
+    if (customPricing) {
+      return customPricing;
     }
 
     const providerPricing = this.pricingData[provider];
@@ -134,16 +135,18 @@ export class CostCalculator {
 
   setCustomPricing(model: string, pricing: PricingInfo): void {
     const provider = pricing.provider ?? 'unknown';
-    this.customPricing[provider] ??= {};
-    this.customPricing[provider][model] = pricing;
+    const providerPricing = this.customPricing.get(provider) ?? new Map<string, PricingInfo>();
+    providerPricing.set(model, pricing);
+    this.customPricing.set(provider, providerPricing);
     this.cache.clear();
   }
 
   setCustomPricingBatch(pricing: Record<string, PricingInfo>): void {
     for (const [model, info] of Object.entries(pricing)) {
       const provider = info.provider ?? 'unknown';
-      this.customPricing[provider] ??= {};
-      this.customPricing[provider][model] = info;
+      const providerPricing = this.customPricing.get(provider) ?? new Map<string, PricingInfo>();
+      providerPricing.set(model, info);
+      this.customPricing.set(provider, providerPricing);
     }
     this.cache.clear();
   }
@@ -156,8 +159,10 @@ export class CostCalculator {
     } = {
       ...this.pricingData,
     };
-    if (Object.keys(this.customPricing).length > 0) {
-      result.custom = this.customPricing;
+    if (this.customPricing.size > 0) {
+      result.custom = Object.fromEntries(
+        [...this.customPricing].map(([provider, models]) => [provider, Object.fromEntries(models)]),
+      );
     }
     return result;
   }
