@@ -9,7 +9,7 @@
     "start": "node dist/index.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
     "@opentelemetry/sdk-node": "^0.303.0",
     "@reaatech/otel-genai-semconv-anthropic": "workspace:*",
@@ -17,7 +17,7 @@
     "@reaatech/otel-genai-semconv-observability": "workspace:*",
     "@reaatech/otel-genai-semconv-openai": "workspace:*",
     "@reaatech/otel-genai-semconv-utils": "workspace:*",
-    "openai": "^7.79.0"
+    "openai": "^7.82.1"
   },
   "devDependencies": {
     "tsup": "^9.0.0",
