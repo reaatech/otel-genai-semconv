@@ -51,7 +51,7 @@
     }
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "tsup": "^9.0.0",
